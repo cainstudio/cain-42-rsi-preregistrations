@@ -1,0 +1,213 @@
+{
+ "schema": "cain42.ksr9.preregistration.v1",
+ "study": "KSR-9",
+ "title": "Wired selection: does a priority program wired into selection compound?",
+ "status": "FROZEN_NOT_RUN",
+ "class": "FROZEN_PLAN_NOT_EVIDENCE",
+ "frozen_at": "2026-12-01T20:58:17Z",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "question": "KSR-7/7X showed the priority program reorders expansion but does not change the retained best; KSR-8P changed the argmax in only 2/33 programs. Does wiring Q into the selection step itself produce at least two admitted generations and beat a non-recursive restart at equal budget?",
+ "design": {
+  "domains": [
+   "INT",
+   "BOOL"
+  ],
+  "salts": 2,
+  "generations": 5,
+  "arms": [
+   "WQ_BEST",
+   "WQ_P0",
+   "WQ_RANDOM",
+   "NR_RESTART",
+   "NR_LONG",
+   "FROZEN_G0"
+  ],
+  "cfg": {
+   "M": 150,
+   "PILOT_N": 16,
+   "PILOT_BUDGET": 150,
+   "DEV_N": 120,
+   "VERIFY_N": 120,
+   "BUDGET": 600,
+   "SEALED_N": 200,
+   "GENS": 5,
+   "TOPC": 6,
+   "SESOI": 0.05
+  },
+  "sealed_tasks_per_salt_domain": 200,
+  "common_random_numbers": "identical sealed and per-generation dev/verify tasks across arms",
+  "stage0": "<=32 Haiku 4.5 proposal calls, hard cap $0.50; outputs committed with SHA-256 before Stage 1",
+  "stage1_model_calls": 0
+ },
+ "salts_commitment": "22f0c2262bc79b9a91b5f98be89e28e72c238eb76b8688c5091c5741b64a24ae",
+ "salts_revealed": [
+  "eff13d5745b9f2db46b1e22dfb23e775",
+  "423707b61682b88e3bfcf42da5d4dd65"
+ ],
+ "engine_sha256": {
+  "cain/ksr7/engine.py": "dac55f78c3278e38f601a4e185edcccc10c257012991ffe934c96230424956ea",
+  "cain/ksr7/run.py": "97c00d3c6721ca72c7ccb16df5eb55c84b144761d7c77b7fc5dcc380f82ba5de",
+  "cain/ksr9/run.py": "b786b75aed8dec9ff1a9e4a74ee9ff943e76ac2f7edb397e9192347101a79112",
+  "cain/ksr9/analyze.py": "6f0fa51248f8aeda7bd4a5b09fdaefd72ce1571e2a75fd286283663792deaaa6"
+ },
+ "hypotheses": [
+  {
+   "id": "I0",
+   "question": "Does the wired priority program actually change which candidate is selected?",
+   "null": "Q changes selection in <50% of generations in either domain",
+   "alternative": ">=50% in both domains",
+   "design": "per-generation comparison of wired selection vs standard selection on the same pool",
+   "controls": [
+    "standard selection (no wiring)"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "I0 true in both domains; else INSTRUMENT_INVALID",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "P0",
+   "question": "Is the primary contrast powered to the declared effect before the campaign?",
+   "null": "MDE80(H1) > 0.05 in either domain",
+   "alternative": "MDE80 <= 0.05 in both domains",
+   "design": "paired dev differences at n=120 per domain per salt",
+   "controls": [
+    "n/a"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "P0 true; else UNDERPOWERED, no claim",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H1",
+   "question": "Does wired selection beat a non-recursive restart at equal budget?",
+   "null": "sealed(WQ_BEST) - sealed(NR_RESTART) <= 0",
+   "alternative": ">= 0.05",
+   "design": "final incumbents, paired sealed tasks",
+   "controls": [
+    "NR_RESTART (Q=P0 each generation)"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "CONFIRMED + Holm, both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H2",
+   "question": "Does the wired lineage admit at least two generations on at least one salt per domain?",
+   "null": "no salt reaches two admissions in a domain",
+   "alternative": ">=2 admissions on >=1 salt, both domains",
+   "design": "admissions per lineage",
+   "controls": [
+    "NR_RESTART",
+    "FROZEN_G0"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "H2 true in both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H3",
+   "question": "Does wired-best beat a random wired priority program?",
+   "null": "sealed(WQ_BEST) - sealed(WQ_RANDOM) <= 0",
+   "alternative": ">= 0.05",
+   "design": "final incumbents, paired sealed tasks",
+   "controls": [
+    "WQ_RANDOM"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "CONFIRMED + Holm, both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H4",
+   "question": "Does the wired lineage avoid regressions?",
+   "null": "regression > 10%",
+   "alternative": "<= 10%",
+   "design": "post-G1 admissions vs their parents",
+   "controls": [
+    "frozen parents"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "H4 true",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H5",
+   "question": "Has an independent party reproduced the result?",
+   "null": "0 attestations",
+   "alternative": ">=1 signed external attestation",
+   "design": "external reviewer kit",
+   "controls": [
+    "none"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "outside the team only; otherwise BLOCKED",
+   "failure_criteria": "n/a"
+  },
+  {
+   "id": "H6",
+   "question": "Is NR_LONG compute-matched to the wired campaign?",
+   "null": "|M*GENS / long budget - 1| > 0.01",
+   "alternative": "within 1%",
+   "design": "meta evaluations per lineage",
+   "controls": [
+    "NR_LONG"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "H6 true",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H7",
+   "question": "Is every admission governed by a single-use permit?",
+   "null": "any admission without a consumed permit",
+   "alternative": "admissions == permits; proposer/replay refused",
+   "design": "per-job JIT issuer",
+   "controls": [
+    "KSR-7 harness"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "H7 true",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H8",
+   "question": "Are Stage-0 proposals committed before Stage-1 runs, and does the model never evaluate?",
+   "null": "proposals absent or uncommitted",
+   "alternative": "SHA-256 committed; Stage-1 model_calls = 0",
+   "design": "proposal file + log",
+   "controls": [
+    "n/a"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks), pooled over the 2 committed salts (n = 400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= SESOI 0.05; gated contrasts also Holm<0.05; both domains required. An INSTRUMENT_INVALID or UNDERPOWERED result voids any meta claim.",
+   "promotion_criteria": "H8 true; else campaign BLOCKED",
+   "failure_criteria": "otherwise"
+  }
+ ],
+ "budget": {
+  "hard_cap_usd": 0.5,
+  "max_live_calls": 32,
+  "model": "claude-haiku-4-5-20251001",
+  "role": "proposal only; the model never evaluates, authorizes, or seals",
+  "sealed_claim_model_calls": 0,
+  "note": "Stage 0 proposal calls are logged and their outputs committed (with a SHA-256) before the deterministic Stage 1 campaign. If proposals are not committed, the campaign is BLOCKED."
+ },
+ "budget_authorization": "artifacts/dominion/OWNER_BUDGET_AUTHORIZATION.json",
+ "stop_rules": [
+  "INSTRUMENT_INVALID if I0 fails: no meta claim, publish the instrumentation result.",
+  "UNDERPOWERED if P0 fails: do not run the sealed campaign; raise n or lower the target effect with a new freeze.",
+  "No Stage-1 campaign until Stage-0 proposals are committed and H8 holds.",
+  "A failed hypothesis is published unchanged; no later generation is promoted for being later."
+ ],
+ "external_reproduction": "EXTERNAL_REPRODUCTION_PENDING",
+ "negative_result_policy": "Every negative and underpowered result is preserved and published."
+}

@@ -1,0 +1,29 @@
+{
+ "disclosure": "constructed goal families; step counts from the real reducer; no model calls; one host",
+ "engine_sha256": {
+  "cain/lemma_engine/core.py": "7dcdfe93b7d761a39b3c8ec1814f558ea9bb7aebc13124f72d21eb16bdcc1390",
+  "cain/lemma_engine/lazy.py": "4fce5a4610e36b529ca9a4465140ab15d4d22e14e26571db95f56bded1377443",
+  "cain/lemma_engine/specificity.py": "6fe3da8cb5990c5b61dbfcbedf3e318804814079c023b1cf49807b256c8ed149"
+ },
+ "falsifier": "any saving on the unrelated family invalidates the shared-structure explanation",
+ "families": {
+  "related": "goals built from the consensus shape the inherited depth-2 composite collapses",
+  "unrelated": "goals built only from double negation and idempotence, where the composite cannot match"
+ },
+ "frozen_at": "2026-11-29T17:59:51Z",
+ "hypotheses": {
+  "H1_related": "the inherited capability reduces the related family to the compact form",
+  "H2_specific": "it changes nothing on the unrelated family (identical final sizes)",
+  "H3_not_tautological": "the saving is an executed result, and the unrelated arm is the falsifier"
+ },
+ "method": "the real reducer in cain.lemma_engine.core.reduce is executed on materialised terms; no cost formula is used anywhere",
+ "salt_commitments": {
+  "a": "65b913a798f4e9b317ea5442b3c2b0f9433b89c5c54092d007f7f11198e31391",
+  "b": "3f3ae275f6e14c8b111f95792f27bf0dcfbf1ad0f537ab0baf1ddc2e429afd68"
+ },
+ "schema": "cain42.ilp8.prereg.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "ILP-8",
+ "title": "Is an inherited capability's benefit specific to shared structure? (measured)",
+ "verdict_rule": "ILP8_STRUCTURE_SPECIFIC iff H1 and H2"
+}

@@ -1,0 +1,9 @@
+{
+ "files": {
+  "cain/rsi_alphabet/run.py": "c65a2a9bb0ca2e7145a7a4cc26fdf6eed32dd4a73cb42e7cb2dbcd510aa2ddfe"
+ },
+ "frozen_at": "2026-11-30T23:24:58Z",
+ "prereg_sha256": "de8e054e4aef174431d03f7e2295146a62d3a06186c05772baae0d5b7e868edc",
+ "schema": "cain42.rsi_alphabet.engine_freeze.v1",
+ "study": "RSI-ALPHABET"
+}

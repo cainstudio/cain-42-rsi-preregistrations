@@ -1,0 +1,19 @@
+{
+ "schema": "cain42.e405y.freeze.v1",
+ "evolution": "E405-Y",
+ "frozen_at": "2026-11-27T13:21:57Z",
+ "preregistration_sha256": "aaa00cdf5a87934f5f22ff01fe4ae664875c513dba9e5c2a8cf1b2999d7390d6",
+ "salt_commitment_sha256": {
+  "primary": "be08d33030ee18a5f45d18a62725248e6c913be5aa460db1f9114aef8e7f5bfe",
+  "replication": "86900f06b0c01aaf333f4c8185de2a68541bd8eee99c42dc0a676112087f5836"
+ },
+ "source_sha256": {
+  "run.py": "ab6b09c7bfe939202921f8a8ab92a0a750e9df4e5c5ea12a7df4f8eec9b63233"
+ },
+ "substrate_sha256": {
+  "strategies.py": "2412b932f5b3a8c128b7a78037eb243e36096b6dcf7519810bfc722b325fdfe0",
+  "memory.py": "991fcf7bc594b315ce72540a5d184c292c52d9723a507c8ab4a240a93609f428",
+  "worker.py": "8bc6d089aa8e7ed30a79fde3c6e35e992f3e80beda974019af611ef61e8c0eb0"
+ },
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

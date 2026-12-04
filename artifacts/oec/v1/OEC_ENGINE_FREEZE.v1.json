@@ -1,0 +1,9 @@
+{
+ "prereg_sha256": "a8997e7cdb92d98fb87d11d4b4966d6d8b92e37720744573ef14a1ff4d2c0972",
+ "engine": {
+  "cain/open_ended_composition/domain.py": "9ec7a26a026747bd07809c2e7ed9f100676f08fcd8f48009d3b96d2e0a87563d",
+  "cain/open_ended_composition/organism.py": "2db5b2b9acdf5dc4739a7a3d94e7a5c76e83c6d44f005521435c0af624ef152c",
+  "cain/open_ended_composition/run.py": "9791032fe3ac3a490f72371d9846bfb40dd4c1e6e0e958e00723000b553f1502"
+ },
+ "frozen_at": "2026-11-29T10:57:08Z"
+}

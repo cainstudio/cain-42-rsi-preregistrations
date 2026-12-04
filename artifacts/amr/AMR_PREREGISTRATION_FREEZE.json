@@ -1,0 +1,19 @@
+{
+ "schema": "cain42.amr.preregistration_freeze.v1",
+ "evolution": "AMR",
+ "frozen_at": "2026-11-28T13:20:30Z",
+ "preregistration_sha256": "1c8750d81144bb3c54dbe2d0afedbf3b3b131719d6241558eb46311dc5bb047c",
+ "salt_commitments": {
+  "salt1": "c2e52b04ccf49b7a39b30bf358b6e614fec205a0b217d506e11777eaa5266765",
+  "salt2": "83cdfb05443b5330313650cbe86e2acbbe93fffd1177d30086cb41b99546b1e2"
+ },
+ "engine_sha256": {
+  "cain/anchored_receipt/receipt.py": "74442772a967a91de1c0b11509a2bda019daf8cc1885270ceab5b8f447aa7dfe",
+  "cain/anchored_receipt/run.py": "606ff9783c49887b5e4fdb29e66cb4e96f0e559d69993b47ce28564612134d49",
+  "cain/anchored_receipt/verify_amr_offline.py": "c3359e2bbdd5bfdbc82666206f845bdb0713dbac40d1f9fcaaefcf537757d7a3",
+  "cain/mission_receipt/domain.py": "f8fca68b057bd56890d842017b675c019393cb3fba046dada31d52dce302c769",
+  "cain/mission_receipt/memory.py": "5aaf4d4d9da607f6e5f19d21da73f84cf4b024cbd77f0bdd53f89ec685f1284c"
+ },
+ "head_at_freeze": "51cb55b56ab64557c855f526b482f5e9d20c099b",
+ "note": "Sealed salts generated and committed here, before the anchored run."
+}

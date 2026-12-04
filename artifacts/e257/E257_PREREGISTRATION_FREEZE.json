@@ -1,0 +1,7 @@
+{
+ "schema": "cain42.e257.freeze.v1",
+ "frozen_at": "2026-11-25T11:54:20Z",
+ "preregistration_sha256": "418f5de3b00bc41c7a4a084660d6d98ff5eddfc5829026bcfad73d20cf49e2a0",
+ "sealed_tasks_generated_before_freeze": false,
+ "head_at_freeze": "b54eb871d3b9288c55315e9b3e80d11efc4d8ed7"
+}

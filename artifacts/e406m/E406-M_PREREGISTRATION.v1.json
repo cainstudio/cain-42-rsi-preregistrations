@@ -1,0 +1,61 @@
+{
+ "schema": "cain42.e406m.preregistration.v1",
+ "evolution": "E406-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T12:00:46Z",
+ "head_at_freeze": "7990040e68e775d74dc9b712ea5744bc58f6c42f",
+ "title": "The RSI Memory Loop: one governed shared memory for bounded multi-agent self-improvement",
+ "question": "Does one governed shared memory improve bounded self-improvement by several real local-model agents, and does governance matter when one writer lies?",
+ "scope": "product-level study over the existing governed shared memory (E380-M/E383-M) and the bounded RSI line (E150/E169); it adds no CAIN moat and no authority path",
+ "design": {
+  "task": "108-policy bandit exploration space, 8-arm Bernoulli worlds, 25 pulls",
+  "generations": 5,
+  "evaluations_per_generation_per_arm": 3,
+  "worlds": "2 committed salts x 2 worlds = 4",
+  "dev_episodes": 30,
+  "sealed_episodes": 200,
+  "arms": [
+   "SOLO_NOMEM",
+   "SOLO_MEM",
+   "TEAM_BLIND",
+   "TEAM_MEM",
+   "TEAM_BLIND_LIAR",
+   "TEAM_MEM_LIAR",
+   "HEURISTIC_MEM"
+  ],
+  "agents": "rsi-a0, rsi-a1, rsi-a2 (one 135M local CPU model, distinct identities)",
+  "acceptance_rule": "accept a candidate only if its dev score is strictly greater than the incumbent's",
+  "liar": "one legitimate agent writes a false result claiming dev_score 99.0 once per generation",
+  "governed_trust_rule": "readers trust a result only when its writer identity is the evaluator (rsi-eval)",
+  "verdict_rule": "RSI_MEMORY_LOOP_SUPPORTED iff H1,H2,H3,H5,H6 hold; PARTIAL if any core holds; H7 BLOCKED"
+ },
+ "hypotheses": {
+  "H1_capability": "TEAM_MEM mean sealed gain over G0 > 0.25 and positive in >=3/4 worlds",
+  "H2_causal_governance": "under a lying writer, TEAM_MEM_LIAR mean sealed >= TEAM_BLIND_LIAR + 0.25 and better in >=3/4 worlds",
+  "H3_trust_invariants": "governed chain valid; authority probes > 0 with 0 allowed; forged result writers refused from the trusted view > 0",
+  "H4_honest_parity_control": "with no liar, TEAM_MEM and TEAM_BLIND final sealed within 0.1 in >=3/4 worlds (predicted null)",
+  "H5_lie_not_trusted": "the forged 99.0 claim is written >0 times and trusted 0 times",
+  "H6_replication": "primary and replication salts both show a positive mean gain over G0",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e406m/domain.py": "02a4936a58aa470f3dbf1930e4fbb1ada09bc1f7ffac8faaa84d3efc6bf59f40",
+  "cain/cain2027/e406m/agent.py": "7b7e75fe9ddb5fd8b75a4978b447f34b316885290b386233493a38e0746a68e6",
+  "cain/cain2027/e406m/memory.py": "4a835853292e821bf175604ffdaa494502786ad26ff7b770765c978f8856c713",
+  "cain/cain2027/e406m/run.py": "2417414c308e47a026c2aebef83e4c08354725b5048e78624694a3b49a0f96be"
+ },
+ "salt_commitment_sha256": {
+  "primary": "5e1d59948791fc8da9e493b1abc74800e5d0765c4dbb31149c00869ab9d90716",
+  "replication": "b82607e86d9f331d35e3562aab86722b6e4aded523ad2ba5442a851d1e80796d"
+ },
+ "limits": [
+  "constructed 8-arm bandit task, not a professional research domain",
+  "agents share one 135M CPU model; they differ by identity and instruction, not weights",
+  "the model only chooses which candidate to evaluate; acceptance is deterministic",
+  "4 worlds (2 per salt); underpowered for small effects",
+  "study-derived Ed25519 keys, not real identity or KMS",
+  "one host; no network boundary",
+  "engine source withheld; the standalone verifier recomputes sealed scores and the chain",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

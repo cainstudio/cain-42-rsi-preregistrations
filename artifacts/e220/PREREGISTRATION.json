@@ -1,0 +1,39 @@
+{
+ "schema": "cain42.e220.prereg.v1",
+ "evolution": "E220",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T18:58:57Z",
+ "question": "Is the E200 gain real learning or just library growth, and how far does the learner compound over 8 generations at matched total search?",
+ "design": {
+  "domains_per_salt": 16,
+  "generations": 8,
+  "search": "dedup, 3000 candidates per task",
+  "sealed": "40 per domain, 3-6 concepts, behaviours absent from all development data, correct on 24 probes",
+  "arms": "whole8_gate (E200 baseline), whole8 (no gate, learns from the validation tasks too), whole16, whole16_prune (drop entries unused for 2 generations), sub16 (random subsequences of solutions), randlib16 (random programs, same cap and lengths)",
+  "matched": "frozen primitives with B + recorded learning search / sealed tasks"
+ },
+ "unit": "domain; paired t; one-sided p; two-sided 95% CI; Holm over H1-H5 within salt",
+ "hypotheses": {
+  "H1": "whole8 final > whole8_gate final",
+  "H2": "whole16_prune final > whole16 final",
+  "H3": "whole8 final > sub16 final",
+  "H4": "whole16 final > randlib16 final (learning, not growth)",
+  "H5": "whole8 final > its matched-total-search control",
+  "H6": "whole8: at least 5 consecutive generation steps with Holm p<0.05 over 8"
+ },
+ "rule": "SUPPORTED iff CI>0 and Holm p<0.05 on BOTH salts; H6 needs both salts",
+ "disclosures": [
+  "one smoke domain on a throwaway salt before freeze (gate 10, whole8 13, whole16 10, prune 13, sub16 1, randlib16 0 of 40; matched 2): H2, H3, H4 and H5 written after it, n=1",
+  "ungated arms learn from 48 tasks per generation, the gate arm from 24 plus validation; this is the intended use of the same data budget",
+  "sub16 and randlib16 also differ in solution quality, not only in size",
+  "planted reusable concepts; 16 domains; same team; $0; one host; no external review"
+ ],
+ "engine_sha256": {
+  "e187": "c0dd9814564871b8de8d080dacd0c743fa983a29b4666d300c7ccad5fa6942d2",
+  "e220": "244459311a22d3a06b355eb9170a5fed5bc251b98024f10fce6d1828c932daf5"
+ },
+ "salt_commitments_sha256": {
+  "main": "c66dab2127cdce45ce94b45eb459e961af337aed96bc2729401eb33b450eb323",
+  "rep": "29b7c04c690036f12d968773cdaaebb4a1b62c95726e5a80209d264798faafe2"
+ }
+}

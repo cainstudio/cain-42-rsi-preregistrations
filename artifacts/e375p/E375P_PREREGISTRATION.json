@@ -1,0 +1,32 @@
+{
+ "schema": "cain42.e375p.preregistration.v1",
+ "evolution": "E375-P",
+ "title": "PBFT WAL indexed recovery & rowid-seek incremental decision_chain() verification",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-26T17:03:11Z",
+ "target_commit": "7ffd4ed501f873cc4abdd0700a7a2d79973fdeef",
+ "target_image": "cain-cluster-node:mr-7ffd4ed",
+ "hypotheses": {
+  "H1_semantic_equivalence": "Indexed WAL recover() and rowid-seek incremental decision_chain() match legacy queries row-for-row across synthetic WAL (with custom record types), multi-node fabric, and read-only real 5.9 GB production WAL.",
+  "H2_query_plan_indexed": "SQLite EXPLAIN QUERY PLAN on real 5.9 GB WAL verifies COVERING INDEX idx_pbft_wal_type_seq skip-scan, USING INDEX idx_pbft_wal_type_seq recover(), and USING INTEGER PRIMARY KEY incremental decision_chain() with zero SCAN pbft_wal.",
+  "H3_real_wal_speedup": "On real 5.9 GB WAL (?mode=ro), indexed recover() completes in <= 500 ms and rowid incremental decision_chain() is >= 1000x faster than legacy query and <= 50 ms.",
+  "H4_live_dual_cluster_rollout": "Rolling upgrade to cain-cluster-node:mr-7ffd4ed completes on all 8/8 replicas (cain-mr-03 + cain-mr-01), every cain-mr-03 replica restarts+catches up in < 60 s (vs 171 s mr-253d410 baseline), and seq 386,367 forensic witness remains preserved.",
+  "H5_live_status_latency_and_safety": "24/24 live status polls (3 rounds x 8 replicas) succeed with 0 timeouts, p95 <= 500 ms, and byzantine_health.py reports SAFE with 0 findings and 0 quarantined on both cain-mr-03 and cain-mr-01.",
+  "H6_independent_witness_and_external_review": "Explicitly BLOCKED until an independent external reviewer and witness cosignatures are obtained."
+ },
+ "decision_rule": "PBFT_WAL_INDEXING_VERIFIED iff H1..H5 are SUPPORTED and H6 is BLOCKED; otherwise NOT_SUPPORTED.",
+ "resources_budget": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "schema_migrations": 0
+ },
+ "limits": [
+  "AGI is NOT established and RSI is EXPERIMENTAL; E375-P measures PBFT SQLite WAL query indexing and live restart/status latency only.",
+  "Both live multi-region clusters (cain-mr-03 and cain-mr-01) are vendor-operated by FIRME AI CORPORATION across 4 Vultr regions; 0 independent witnesses.",
+  "External third-party review has NOT been obtained (H6 BLOCKED).",
+  "cain-mr-03 remains quarantined from customer production claims until a clean 48-hour soak completes with PASS.",
+  "Historical seq 386,367 view-781 forensic witness WAL is preserved read-only and never modified.",
+  "Read-only WAL latency on atl depends on local host I/O cache and concurrent soak load; live rollout speedups include Docker container restart and WireGuard catch-up overhead."
+ ]
+}

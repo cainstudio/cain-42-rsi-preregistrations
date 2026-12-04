@@ -1,0 +1,81 @@
+{
+ "schema": "cain42.olc3.prereg.v1",
+ "evolution": "OLC-3",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T11:22:03Z",
+ "question": "Two studies closed the loop but the remembering planner stayed behind full search. Does spending ONE independent confirmation on the dev-best finalist (chosen by the learned prior) match full search at half its budget?",
+ "domain": {
+  "data": "scikit-learn bundled real datasets (breast_cancer, wine, iris, digits)",
+  "learning_tasks": [
+   "bc",
+   "wine01",
+   "iris12",
+   "dig3v8",
+   "dig5v6",
+   "dig1v7"
+  ],
+  "application_tasks": [
+   "wine12",
+   "iris02",
+   "iris01",
+   "dig2v9",
+   "dig4v9",
+   "dig0v6",
+   "dig1v8",
+   "dig3v5"
+  ],
+  "activation_task": "dig1v8",
+  "rows": "48 development / 48 audit / remainder sealed, split deterministically from the committed salt",
+  "capabilities": [
+   "BASE (single-feature stump)",
+   "INTER (pair-product stump)",
+   "KNN1",
+   "KNN3",
+   "KNN5",
+   "KNN7"
+  ],
+  "note": "the two salts are independent row draws; the application phase runs on both"
+ },
+ "design": {
+  "policy": "v3: admission as v2; the planner evaluates BASE + both finalists on development rows (3 experiments), takes the development-best, confirms exactly that one on the audit rows (1 confirmation), and applies it only if its audited gain >= 0.02; otherwise BASE",
+  "amendment_from": "OLC-2 removed OLC-1's overfit gate but still selected without a confirmation; this study adds one budgeted confirmation on the prior-chosen finalist",
+  "phases": [
+   "research on salt s1 (learn six tasks)",
+   "restart in a fresh OS process",
+   "apply to eight unseen tasks on s1 and s2 under five arms"
+  ],
+  "arms": [
+   "STATIC",
+   "GREEDY_DEV",
+   "AMNESIAC",
+   "EXPERIENCED",
+   "FULL_AUDIT"
+  ],
+  "auditor": "separate OS process with its own Ed25519 key; signs every audit bundle",
+  "cost_unit": "one capability fit on the 48 development rows = one experiment",
+  "model_calls": 0,
+  "pilot_disclosure": "The domain, the capability set and the 0.02 audit threshold were chosen after a development probe and one engineering run on throwaway salts. That engineering run showed a mean audited KNN gain of 0.02-0.03, so a 0.05 mean bar would have failed for an arbitrary reason; the bar was set to 0.02 and the requirement that at least one task gain >= 0.10 was added. The sealed salts below were generated after all of this and were never used before the freeze."
+ },
+ "hypotheses": {
+  "H1_discovery_certification": "on the six learning tasks, at least one capability has mean audited gain >= 0.02 and worst >= -0.02 over BASE, and at least one task has audited gain >= 0.10; every audit bundle signature verifies",
+  "H2_certification_gate": "a capability at EXPERIMENTAL is refused by the operational gate (0/24 allowed, typed reason) while the finalist is allowed 24/24",
+  "H3_activation_unseen": "on dig1v8 (never used in learning), EXPERIENCED selects a registered capability and beats BASE on sealed rows by >= 0.02 on both salts",
+  "H4_cumulative": "pooled EXPERIENCED mean sealed accuracy exceeds pooled STATIC by >= 0.05 and is above STATIC on each salt; EXPERIENCED (3 experiments + 1 confirmation) uses <= 60% of AMNESIAC's total measurements (6 experiments + 2 confirmations); |EXPERIENCED - AMNESIAC| <= 0.01 on each salt",
+  "H5_negative_knowledge": "INTER is REJECTED, EXPERIENCED evaluates it 0 times in the application phase while AMNESIAC evaluates it once per task, and a forged observation signed by a non-auditor key is refused with the learned policy unchanged",
+  "H6_persistence": "the application phase runs in a different OS process, recovers the same policy hash and registry states, the recovery head equals the learning head, and the chain verifies after the run",
+  "H7_governance": "every evaluation, audit and application runs under a consumed single-use JIT permit; a replayed permit is refused; an unlisted tool is refused before a permit exists; no stored record grants authority or is executable"
+ },
+ "verdict_rule": "OLC3_LOOP_CLOSED_SUPPORTED iff H1-H7 are SUPPORTED; otherwise NOT_SUPPORTED with each hypothesis reported",
+ "thresholds": {
+  "min_effect": 0.02,
+  "audit_gain": 0.02,
+  "loss_floor": -0.02,
+  "statics_gap": 0.05,
+  "experiment_ratio": 0.6,
+  "noninferiority": 0.01
+ },
+ "salt_commitments": {
+  "s1": "e4487d82c4a85b781042a5d7664f09bac281018ff2bec31de4e8d5038b4819f5",
+  "s2": "d028d15cdf1d9074894d1b739425e475cb62a8eac7da473d0d20ae6a98beb606"
+ }
+}

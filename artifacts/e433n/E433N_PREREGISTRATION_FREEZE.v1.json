@@ -1,0 +1,8 @@
+{
+ "schema": "cain42.e433n.freeze.v1",
+ "evolution": "E433-N",
+ "frozen_at": "2026-11-27T18:16:38Z",
+ "prereg_sha256": "e16317e9450e2b700a7387e41bd4c04b9ada4b6810a779226ee6fb295dd08390",
+ "salt_commitment_sha256": "d3c6c6d29d3bbb5860ea83b49798ef8045c162f09ce96bcf3b19dc32e1a28d28",
+ "salts_revealed": false
+}

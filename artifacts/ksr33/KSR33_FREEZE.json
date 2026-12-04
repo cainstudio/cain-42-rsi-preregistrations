@@ -1,0 +1,29 @@
+{
+ "schema": "cain42.ksr33.freeze.v3",
+ "mission": "KSR-33",
+ "frozen_at": "2026-12-03T17:43:34Z",
+ "preregistration_sha256": "e693bdf7ff07eced96c8a36d246d3817faf5915b8ebb8e9363edf5254350cc6e",
+ "salt_commitments": {
+  "confirmatory_salts_sha256": [
+   "4c9eef2ed00e25d19097c5a7b317a5dfd44a13452adcf9f88d2465d2f1e2e853",
+   "12d6403d5a9c6a356ac55bb156a8afcb40f6d1fdd4b84a6e6d9dfcb30a059dc5"
+  ],
+  "dev_salt_sha256": "e792724e84f4ecf356494275cfc6f8862327d0229bcc1c9e3f30d8234ea16f9f"
+ },
+ "engine_sha256": {
+  "__init__.py": "84bf3eff091dcc79ee4f18be8f8a77868db56b6860241b2576a1a969ca7c7296",
+  "algorithm_invention.py": "f4c7c6917fc6547db82692b21429cee14c91d355c4d4bd5e06695e16416a8d8d",
+  "campaign.py": "7d0424869f734481cd04240c6983d5db2626b00f2f365679352ede5944a5178f",
+  "devscore.py": "5f1c9518eceed04d2f225cf1280627ab24c35928b54b1fac5d9d75a6a1d54775",
+  "eval_server.py": "4debc1cb82f6eab20cd3c4b76d47451d80863c03b015a88b214341b9da48bbeb",
+  "improvers.py": "f1cae3312f13585e56a6772be138ea4955e408d5779c3158d99b90ce3964ea9a",
+  "kstats.py": "f11f37aa27d9e9625ae076c45226a4843eb4c84c22730c1fc72b3795ce950092",
+  "memory.py": "97889054c96a0e0483747c204b980bdf4e36e8191e38bf7fbc74ffa292ee8da8",
+  "model_proposer.py": "ccdce6ac20266e6a6fd1eb9634a642ae678ca4de2b1f1950ddf2783fc0ca6294",
+  "prereg.py": "2c14eb955f81308ba00b46e694db54d545ccfddf813002c74a58aaa6355a81c2",
+  "runtime.py": "f50f19c931ae918484d89573dc82669ae0af377dbbd8baeda1c337e12aca3ded",
+  "search.py": "036c237bb9fb8f8b140382921136fb8e8829239e5aaa8167be589df1ec95f556",
+  "substrate.py": "d47fd20feb6ce8e881d6c76f2d0854641b0d84df26900978245ca310ebd8ecb7"
+ },
+ "note": "Committed (git) BEFORE the KSR-33 confirmatory run; the runner refuses to start if engine, prereg or salts differ."
+}

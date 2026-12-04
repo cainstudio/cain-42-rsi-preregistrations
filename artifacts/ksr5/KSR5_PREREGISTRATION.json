@@ -1,0 +1,22 @@
+{
+  "schema": "cain42.ksr5.prereg.v1",
+  "study": "KSR-5",
+  "entity": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at": "2026-12-01T17:46:48Z",
+  "salt_commitment": "94f5efa81bde1891545bb0ab094a93a33235b3b60814d279dfee671fdf716ab5",
+  "model": "claude-haiku-4-5-20251001",
+  "dev_tasks": 4,
+  "sealed_tasks": 16,
+  "new_unseen_families": 6,
+  "hard_cap_usd": 0.18,
+  "sesoi": 0.15,
+  "arms": [
+    "G0_VISIBLE",
+    "G0_BLIND_2X",
+    "G1_STATIC_TRINITY",
+    "G2_LLM_SELF_WITNESS",
+    "G3_EVOLVED_META_WITNESS"
+  ],
+  "prereg_sha256": "78c236fc3a70a67f9f2b9c510081ec674f4313c0072b4aed702ec46c2e60956a"
+}

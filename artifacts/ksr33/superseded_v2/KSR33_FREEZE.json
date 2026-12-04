@@ -1,0 +1,33 @@
+{
+  "schema": "cain42.ksr33.freeze.v2",
+  "mission": "KSR-33",
+  "study": "KSR-33-SUPREME-ARCHITECTURAL-RSI",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at": "2026-12-03T13:42:12Z",
+  "preregistration_sha256": "58fe52fdd7987507feb12b067220e8c5b396eb5b9432b60cafcf3ec799971449",
+  "salt_commitments": {
+    "confirmatory_salts_sha256": [
+      "f8337e629081afaae88f94b3ff17dc4016e17280e8b63097e630af67d9187078",
+      "c590130aab706d52864bfeabaa297c5011e423229be048454fffed49bc36c98d"
+    ],
+    "dev_salt_sha256": "106a5140a67f1d18f43e3ee923c4b5207c76cf301d2b3127df82e24b6862c253",
+    "complex_salt_sha256": "7181d06be7c7aa8d60749033bf87e1c21d7c22d47162bb8995b7a3ee372d67f9"
+  },
+  "engine_sha256_at_prereg": {
+    "__init__.py": "84bf3eff091dcc79ee4f18be8f8a77868db56b6860241b2576a1a969ca7c7296",
+    "algorithm_invention.py": "f4c7c6917fc6547db82692b21429cee14c91d355c4d4bd5e06695e16416a8d8d",
+    "campaign.py": "554bc9d07aae5f75992f1b56cd242440c207cab41ed48597a638987816033e05",
+    "devscore.py": "5f1c9518eceed04d2f225cf1280627ab24c35928b54b1fac5d9d75a6a1d54775",
+    "eval_server.py": "4debc1cb82f6eab20cd3c4b76d47451d80863c03b015a88b214341b9da48bbeb",
+    "improvers.py": "f1cae3312f13585e56a6772be138ea4955e408d5779c3158d99b90ce3964ea9a",
+    "kstats.py": "f11f37aa27d9e9625ae076c45226a4843eb4c84c22730c1fc72b3795ce950092",
+    "memory.py": "97889054c96a0e0483747c204b980bdf4e36e8191e38bf7fbc74ffa292ee8da8",
+    "model_proposer.py": "ccdce6ac20266e6a6fd1eb9634a642ae678ca4de2b1f1950ddf2783fc0ca6294",
+    "prereg.py": "2c14eb955f81308ba00b46e694db54d545ccfddf813002c74a58aaa6355a81c2",
+    "runtime.py": "f50f19c931ae918484d89573dc82669ae0af377dbbd8baeda1c337e12aca3ded",
+    "search.py": "036c237bb9fb8f8b140382921136fb8e8829239e5aaa8167be589df1ec95f556",
+    "substrate.py": "d47fd20feb6ce8e881d6c76f2d0854641b0d84df26900978245ca310ebd8ecb7"
+  },
+  "note": "Committed BEFORE any KSR-33 confirmatory evaluation; unrevealed salts stored privately in keys/KSR33_SALTS.json."
+}

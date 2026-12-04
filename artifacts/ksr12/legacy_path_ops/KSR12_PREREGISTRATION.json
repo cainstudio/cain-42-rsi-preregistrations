@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.ksr12.preregistration.v1",
+ "study": "KSR-12",
+ "title": "Compositional operators mined from successful search paths",
+ "frozen_at": "2026-12-01T21:22:30Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "question": "Do reusable subprograms mined from successful search paths beat no operators, random operators, a human library and a 2x compute control on held-out tasks at MDE<=0.05?",
+ "design": {
+  "salts": 4,
+  "dev": 40,
+  "heldout": 200,
+  "arms": [
+   "BASE",
+   "MINED",
+   "RANDOM",
+   "HUMAN",
+   "COMPUTE"
+  ],
+  "sesoi": 0.05
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "null": "MINED-BASE<=0",
+   "alt": ">=0.05"
+  },
+  {
+   "id": "H2",
+   "null": "MINED-RANDOM<=0",
+   "alt": ">=0.05"
+  },
+  {
+   "id": "H3",
+   "null": "MINED-HUMAN<=0",
+   "alt": ">=0.05"
+  },
+  {
+   "id": "H4",
+   "null": "MINED-COMPUTE<=0",
+   "alt": ">=0.05"
+  }
+ ],
+ "failure": "MDE>0.05 => UNDERPOWERED; any gated contrast failing => NOT_SUPPORTED.",
+ "salts": [
+  "a161670a99c78db50852fd1ba5b430dc",
+  "a17487dd2ccb7f873682b1579f8bb66e",
+  "1f70abb75f2d355c496a2d04c0490245",
+  "b5eb8b4bc3c81c5f018b9a26befdb028"
+ ]
+}

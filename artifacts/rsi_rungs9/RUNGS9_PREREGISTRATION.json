@@ -1,0 +1,66 @@
+{
+ "contracts": {
+  "mech_chain3": "deterministic",
+  "mech_compose": "deterministic",
+  "mech_cond": "deterministic",
+  "mech_cond2": "deterministic",
+  "mech_iterate3": "deterministic"
+ },
+ "created_at": "2026-11-30T23:58:18Z",
+ "decidability": {
+  "n_per_salt": 12,
+  "rule": "a family is covered when >=0.90 of held-out worlds reach sealed accuracy 0.90",
+  "solved": 0.9,
+  "unit": "one held-out world"
+ },
+ "design": {
+  "dim": 8,
+  "families": [
+   "F2",
+   "F2B",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "model_calls": 0,
+  "n_dv": 100,
+  "n_te": 400,
+  "n_test": 12,
+  "n_tr": 400,
+  "rungs": {
+   "R3": "self-rewrite 2-stage",
+   "R4": "exchange",
+   "R5": "depth-3",
+   "R6": "conditional",
+   "R7": "iteration",
+   "R8": "composition",
+   "R9": "nested conditional"
+  },
+  "salts": 2,
+  "solved": 0.9
+ },
+ "engine_files": {
+  "cain/rsi_rungs9/run.py": "35cb1062e785de5cfc4bc57bfbe312d72535334ae8070a6ca6976cd93f2e8736"
+ },
+ "hypotheses": {
+  "H1": "R3 covers only F2 (<=0.10 on F2B..F7)",
+  "H10": "H1-H9 repeat on both salts",
+  "H2": "R4 covers F2B",
+  "H3": "R5 covers F3",
+  "H4": "R6 covers F4",
+  "H5": "R7 covers F5",
+  "H6": "R8 covers F6",
+  "H7": "R9 covers F7",
+  "H8": "R9 retains F2/F2B/F3, 0 false promotions",
+  "H9": "each rung covers exactly one new family"
+ },
+ "prereg_sha256": "a3af5ba78be878b0a1e502e24d2d73042601d22669653c60959802eb0e025d79",
+ "question": "The line plateaued at RSI-3. Is the plateau a proposer limit or a representation boundary? Can each rung be reached by adding one program form, scored on a fresh non-saturating stream?",
+ "salt_commitment": "6840920dbd7becca566d768ea68179e3c6384e8de47c85bf2c493207ef6111ab",
+ "schema": "cain42.rungs9.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RSI-RUNGS-9",
+ "title": "To the ninth rung: representation expansion from a 2-stage macro to a nested conditional of programs"
+}

@@ -1,0 +1,8 @@
+{
+ "schema": "cain42.e372.freeze.v1",
+ "evolution": "E372",
+ "frozen_at": "2026-11-26T15:50:48Z",
+ "preregistration_sha256": "90201abde1059e07806a963cb4ad212732a190c97d9ed89a02203b33ec64b317",
+ "head_at_freeze": "5bf75e03ffe06780225fcea34f23040c330f5a9c",
+ "note": "salts committed before any world"
+}

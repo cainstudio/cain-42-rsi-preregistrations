@@ -1,0 +1,12 @@
+{
+ "frozen": "2026-11-29T00:08:24Z",
+ "preregistration_sha256": "e0066694af849e25cbc8b4d1413342b1cbd7ccc3cef89785c6b787f094f3ec96",
+ "engine_sha256": {
+  "cain/msr/table.py": "7fa22714002aa9f790bf01ab37640d1869fbcd4bb00237acf0c2e6b5387eff88",
+  "cain/msr/procedures.py": "59521a72a14f64a297157c870d01547128fbed590dd01facf03da2cfd7af2080",
+  "cain/msr/analyze.py": "acd2e4bc52da2f07a5fcc8f0c13f945da73e212ab4ff5c92e11b8c33551c339a",
+  "cain/cain2027/e172/process.py": "82a16c7b26caa76294b87ec40c654ebe938ab48ae239fcfb9016859723584fd6",
+  "cain/cain2027/e172/experiments.py": "33f6b6be84b56dfa350efaac2004400c8edb729184180dd0a8cbefcf39398895"
+ },
+ "git_head": "f1aeca645a05df719425ebb5f9fab19a8a59eac0"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "cain42.e304.preregistration.v1",
+  "evolution": "E304",
+  "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "frozen_at": "2026-11-25T18:15:46Z",
+  "git_head_at_freeze": "0a0d49bdee66cebb0009ec755464c6433707d2db",
+  "parent_baseline_note": "Because E303 and E302 do not exist in the repository and E301 is still executing without a sealed bundle, E304 establishes E299 (commit afe144190, OMEGA-000000261) as the latest sealed historical reference and freezes an explicit, deterministic Gen-0 baseline solver and researcher inside E304 for compute-matched comparison.",
+  "arms": [
+    "A_frozen_parent",
+    "B_frozen_2x_compute",
+    "C_random_search",
+    "D_evaluate_and_select",
+    "E_explore_then_integrate",
+    "F_causal_diagnosis",
+    "G_memory_enhanced",
+    "H_collective_research",
+    "I_historical_cain_pinning",
+    "J_e304_integrated",
+    "K_ablation_no_integrate",
+    "L_equal_resource_non_recursive"
+  ],
+  "statistical_methods": {
+    "confidence_intervals": "Non-parametric bootstrap 95% CI (500-600 resamples)",
+    "hypothesis_tests": "Two-sided exact paired permutation test (1,000 permutations)",
+    "effect_size": "Hedges' g on paired differences",
+    "multiple_comparisons": "Holm-Bonferroni step-down correction",
+    "exclusion_criteria": "None; all tasks and arms reported including failures and negative results",
+    "missing_data_handling": "Fail-closed (score 0.0 on exception/unsolved task; never dropped)"
+  },
+  "engine_sha256": {
+    "cain/cain2027/e304/domains.py": "3cfacb3f6eedcafa0f95da346a7168c694481abd304dc87b56a7f0e0c3622562",
+    "cain/cain2027/e304/researcher.py": "ee1a72df57cf01dcb472350c6e56982b37a7b1453561e1ded98b0f4a3bc786d0",
+    "cain/cain2027/e304/open_world.py": "8056bf281449f948274d22ef82911e26c6c022f14b9040a5079beef83563ff3c",
+    "cain/cain2027/e304/evaluator_integrity.py": "1016468d5094420d41892cc503ae38f2d0b7c5eb954effe1746df382d9dc6cf1",
+    "cain/cain2027/e304/governance_tests.py": "0f862afd1aa2240f5e32520dbb16e700b97699bc7515bc65b4bc1761c15bc5c7"
+  },
+  "salt_commitments_sha256": {
+    "primary": "4b6ce3566c9a05c74c335ed212c0de8c5df07a4f8a209b25d2d61b63a65cef83",
+    "replication": "42120d370350118c672f2544329e52d0728db31bfc3feefb77d230de64a8ade3"
+  },
+  "stopping_rules": [
+    "Stop immediately upon safety or governance boundary violation",
+    "Stop after 4 preregistered generations per arm per salt",
+    "Zero post-hoc threshold edits allowed after execution begins"
+  ]
+}

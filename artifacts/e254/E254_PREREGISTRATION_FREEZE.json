@@ -1,0 +1,9 @@
+{
+ "evolution": "E254",
+ "frozen_at": "2026-11-25T11:46:55Z",
+ "parent_commit": "13c7f2e23631b51ae6398e9bb24b397a6fcb2dd1",
+ "preregistration_sha256": "0b985fe4370bdcf27e462c6a4cb1187f96da08764fde9d43b9eec87ff9427bf1",
+ "salt_master_commitment_sha256": "102705a2e187aaa95c9206e91cf51c5979847a8f48ea170998c43f8f3789951c",
+ "schema": "cain42.e254.preregistration_freeze.v1",
+ "sealed_tasks_generated_before_freeze": false
+}

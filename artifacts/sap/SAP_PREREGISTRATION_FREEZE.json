@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.sap.freeze.v1",
+ "frozen_at": "2026-11-28T22:50:27Z",
+ "head": "6d85558c1d5aa9a6afc5f274af0f4e0c379c0f4f",
+ "engine_sha256": {
+  "cain/standing_approval/domain.py": "17ef277433ff5e39c156f274ca639eedc2ccd308da9bf9608ae241d87ef865b8",
+  "cain/standing_approval/campaign.py": "e5de8dacf53dc0e19be9713d00f662836a0dd1c6a07750358c46fcec77e3e976",
+  "cain/standing_approval/memory.py": "a9d2428e06b65c64149e8c3eeaca6318f3fbbe54432b997e154fc3592673b28f",
+  "cain/standing_approval/run.py": "29d2ba8ee4344fbaefb2920f5de4fecbfbad7fca6e19ef6f66b602d2a251aec6",
+  "cain/standing_approval/verify_sap_offline.py": "b0d3a5dcd11cce42d671e3a1055e0092b9313369179f629a47f072402afc4744"
+ },
+ "salts_commitment": {
+  "salt1": "f98b949b8f41bdf0e521e7a61f79a81cbbea097d551be9f621403ba839bf0f72",
+  "salt2": "8d1920f65130e65632aca2156b380afdd96706b1b0465f125f1a23dfe28a96f8"
+ },
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

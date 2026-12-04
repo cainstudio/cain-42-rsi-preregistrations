@@ -1,0 +1,13 @@
+{
+ "check": {
+  "delta_s": 155.965486,
+  "first_execution_utc": 1794861416.549211,
+  "ok": true,
+  "registration_utc": 1794861260.583725,
+  "verdict": "REGISTERED_BEFORE_EXECUTION"
+ },
+ "first_execution_utc": 1794861416.549211,
+ "note": "written immediately before the first confirmatory arm",
+ "ok": true,
+ "registration_utc": 1794861260.583725
+}

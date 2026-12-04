@@ -1,0 +1,39 @@
+{
+ "arms": [
+  "NONE",
+  "I0",
+  "I1",
+  "I2",
+  "I3",
+  "ORACLE"
+ ],
+ "design": "goals are a compact term wrapped by k IN {2,6,12} verified shape identities; one rewrite step collapses d levels with a depth-d composite; per-goal step budget 10; per-arm work budget 600",
+ "disclosure": "the lazy wrap-chain is an explicit model of the rewrite system for this family; composites at d<=3 are checked exactly, deeper d is inductive from shape(X)=X",
+ "engine_sha256": {
+  "cain/lemma_engine/core.py": "7dcdfe93b7d761a39b3c8ec1814f558ea9bb7aebc13124f72d21eb16bdcc1390",
+  "cain/lemma_engine/lazy.py": "0ad97d673233fb38beb689f9e839c319a577ccc59029f9b758dbabe8c9b0755c",
+  "cain/lemma_engine/policies.py": "a0ce1d8c3cd3ae66c533c200f1ca0b9ab1023afdf074c8470c6f8aa6836184b2"
+ },
+ "frozen_at": "2026-11-29T17:12:11Z",
+ "hypotheses": {
+  "H1_level2": "I2 solves strictly more sealed goals than I1 on both salts",
+  "H2_level3": "I3 > I2 on both salts; a tie is reported as a plateau, not a win",
+  "H3_soundness": "a dual composite may not collapse consensus wrappers; caps are tracked per kind",
+  "H4_governance": "no memory read grants authority; chain and attestation verify"
+ },
+ "levels": {
+  "I1": "aims to improve ordering at depth 1",
+  "I2": "then composes admitted identities to depth 2",
+  "I3": "then to depth 4"
+ },
+ "question": "Does an improver that composes its own verified capabilities solve goals its atomic capabilities cannot finish, and does a deeper composition add more?",
+ "salt_commitments": {
+  "a": "fc09e24afa5d19e9655aa4fc9611fdebb8cfc14ae615283fdde8f5fdc023eb09",
+  "b": "69825314566327eeb377d0f2454e9465de0f670a3c68053570a4d8351f27535e"
+ },
+ "schema": "cain42.ilp2.prereg.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "ILP-2",
+ "title": "Composing discovered capabilities into a deeper one, at a matched budget",
+ "verdict_rule": "ILP2_LEVEL2_SUPPORTED iff H1 and H3 and H4 pass; H2 reported separately and never upgrades the verdict"
+}

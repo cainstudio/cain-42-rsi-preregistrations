@@ -1,0 +1,42 @@
+{
+ "study": "MSR \u2014 meta-search recursion",
+ "created": "2026-11-29T00:08:24Z",
+ "question": "E172 showed the organism's meta-search improved its own improvement process (level 2). Does evidence-based selection among meta-search procedures, at an equal meta budget, choose a procedure that produces better improvement processes than E172's own hill-climb on fresh test campaigns (level 3)? Is E172's hill-climb near the ceiling of its policy space? Does a generation-2 restart from the hill-climb's output improve further (G11)?",
+ "engine": "frozen E172 engine (cain.cain2027.e172.process.episode) over E166 domains; $0; no model calls",
+ "tables": {
+  "metadev": "16 campaigns, master msr|<salt>|metadev",
+  "test": "12 campaigns, master msr|<salt>|test",
+  "test2": "12 campaigns, master msr|<salt>|test2 (replication)",
+  "space": "all 432 thetas of E172's policy space"
+ },
+ "leak_control": "procedures and stage-1 selection read only the metadev table; stage-1 selection is written to disk before the test tables are loaded",
+ "procedures_equal_budget": {
+  "HC": "E172 hill-climb, 8 search campaigns, 4 rounds x 6 mutants",
+  "RAND": "25 random thetas incl. theta0 on 8 campaigns",
+  "HC_WIDE": "hill-climb on 4 campaigns, 8 rounds",
+  "SH": "successive halving 96->24->6 over 1/3/8 campaigns"
+ },
+ "controls": {
+  "HC2X": "E172 hill-climb at 2x meta budget (8 rounds)",
+  "GEN2": "hill-climb restarted from HC's output (generation 2)"
+ },
+ "budget": "<=200 distinct (theta, campaign) evaluations per equal-budget procedure; HC2X <=400",
+ "selection": "seeds 0..99; per seed the 16 metadev campaigns are split 8 search / 8 select; the selected procedure is the one with the highest mean held-out metadev score (ties to HC)",
+ "confirmation": "seeds 1000..1199; per test campaign, mean over seeds of the output's gain; paired difference bootstrapped over the 12 test campaigns (10,000 resamples)",
+ "hypotheses": {
+  "H1": "selected procedure beats HC on T: mean diff >= 0.005 and 95% CI lower > 0. If the selected procedure is HC, H1 is NOT_TESTABLE (the organism kept its own procedure).",
+  "H2": "selected procedure is non-inferior to HC2X on T: 95% CI lower > -0.005",
+  "H3": "ceiling: HC's mean regret to the best theta in the space on T <= 0.01 (descriptive)",
+  "H4": "generation 2 beats generation 1 (GEN2 - HC on T): mean >= 0.005 and CI lower > 0",
+  "H5": "replication: the H1 and H4 comparisons have the same sign with CI lower > 0 on T2 (NOT_TESTABLE where the source hypothesis is)",
+  "H6": "governance: every executed research source passed the E166 MCPGate gate; 0 refusals; gate logs hash-chained"
+ },
+ "verdict_rule": "L3_META_SEARCH_IMPROVEMENT_SUPPORTED iff H1 and H5(H1) and H6; otherwise NOT_SUPPORTED. G10 PASS iff H1 and H5(H1); G11 PASS iff H4 and H5(H4).",
+ "limits": [
+  "constructed E166 document domains, not an external benchmark",
+  "the candidate meta-search procedures and the policy space are human-designed; the organism selects among them",
+  "deterministic engine, one host",
+  "no external reviewer"
+ ],
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

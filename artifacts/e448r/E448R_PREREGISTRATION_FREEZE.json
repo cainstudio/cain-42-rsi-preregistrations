@@ -1,0 +1,10 @@
+{
+ "schema": "cain42.e448r.freeze.v1",
+ "frozen_at": "2026-11-27T21:31:27Z",
+ "salt_commitment": "85a87fa4777906ecfc21f215115708b8e7c14219a409d4a3c8d92d203be2b8e2",
+ "files": {
+  "cain/cain2027/e448r/study.py": "c85c57dbb264c7b4bf1614036e8c917805686345b7c5c7257c50838c9db6aeab",
+  "cain/cain2027/e448r/run.py": "fb89b5cff27a89a59635b0b28433dba64929ad48d661d5fc48afaa9d06cb72ee",
+  "artifacts/e448r/E448R_PREREGISTRATION.json": "ec5fbf8364555d301c4b486d62f00b4c9ce845fd8b075aadecccc40aa122a936"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "cain42.oel4.prereg.v1",
+ "study": "OEL-4",
+ "title": "Screened joint identification: OEL-3's exhaustive macro at a fraction of the cost, and at 12 bits",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-30T14:51:27Z",
+ "salt_commitment": "9317d9d36aadb49d52298f30d856cb5ef1467abfe1e3494fbf6f275496ce734e",
+ "sesoi": 0.1,
+ "n_per_family_per_D_per_salt": 24,
+ "joint_12bit_reference_subset": 6,
+ "families": [
+  "PX_A",
+  "PX_C",
+  "PX_E"
+ ],
+ "D": [
+  8,
+  12
+ ],
+ "topk": 4,
+ "pilot_disclosure": "One non-sealed pilot salt (4 worlds per family per D) chose TOPK=4 and the top-3 correlation screen. The pilot showed MARG is a stronger incumbent here than in OEL-3 (a 4-bit parity absorbing one majority bit is marginally identifiable), so MARG is kept as the real baseline.",
+ "hypotheses": {
+  "H1": "D=8, both salts: GUIDED mean over families >= JOINT mean - 0.01",
+  "H2": "D=8, both salts: GUIDED total table fits <= 1/20 of JOINT's",
+  "H3": "D=12, both salts: pooled GUIDED-RANDM (same table-fit budget) CONFIRMED at SESOI 0.10",
+  "H4": "D=12, both salts: GUIDED >= 0.95 on every family and pooled GUIDED-MARG CONFIRMED",
+  "H5": "D=12 reference subset (6 worlds/family/salt), both salts: GUIDED within 0.02 of exhaustive JOINT using <= 1% of its table fits",
+  "H6": "a second OS process reproduces GUIDED's sealed vector on 4 audit worlds exactly",
+  "H7": "governance: chain valid, duplicate refused, no authority, nothing executable"
+ },
+ "verdict_rule": "all -> SUPPORTED; H1,H2,H4 -> PARTIAL; else NOT_SUPPORTED"
+}

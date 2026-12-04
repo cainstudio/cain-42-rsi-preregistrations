@@ -1,0 +1,99 @@
+{
+ "schema": "cain42.ksr11.preregistration.v1",
+ "study": "KSR-11",
+ "bundle": "ksr11-structural-discovery-2026-12-01",
+ "entity": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "frozen_at": "2026-12-01T21:26:18Z",
+ "question": "Does typed structural discovery, with causal ablation credit, escape the KSR-8 plateau caused by scalar priority mutation?",
+ "sesoi": 0.05,
+ "generations": 4,
+ "candidates_per_gen": 16,
+ "worlds_per_family_salt": 24,
+ "dev_families": [
+  "PAR4",
+  "XORAND",
+  "XORMAJ",
+  "DNF2"
+ ],
+ "held_families": [
+  "HELD_NEST",
+  "HELD_MUX"
+ ],
+ "arms": [
+  "human",
+  "scalar",
+  "random",
+  "struct",
+  "credit",
+  "restart",
+  "double"
+ ],
+ "salts": [
+  "ksr11-alpha-2026-12-01",
+  "ksr11-beta-2026-12-01",
+  "ksr11-gamma-2026-12-01"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1_STRUCT_GT_HUMAN",
+   "null": "struct - human <= 0",
+   "alt": ">= 0.05, Holm"
+  },
+  {
+   "id": "H2_STRUCT_GT_RANDOM",
+   "null": "struct - random <= 0",
+   "alt": ">= 0.05, Holm"
+  },
+  {
+   "id": "H3_STRUCT_GT_SCALAR_KSR8",
+   "null": "struct - scalar <= 0",
+   "alt": ">= 0.05, Holm"
+  },
+  {
+   "id": "H4_CREDIT_GT_STRUCT",
+   "null": "credit - struct <= 0",
+   "alt": ">= 0.05, Holm"
+  },
+  {
+   "id": "H5_CREDIT_GT_RESTART",
+   "null": "credit - restart <= 0",
+   "alt": ">= 0.05, Holm"
+  },
+  {
+   "id": "H6_CREDIT_GT_DOUBLE",
+   "null": "credit - double <= 0",
+   "alt": ">= 0.05, Holm"
+  },
+  {
+   "id": "H7_WARM_POLICY_TRANSFER_GT_COLD",
+   "null": "warm - cold <= 0 on held families",
+   "alt": ">= 0.05, Holm"
+  },
+  {
+   "id": "H8_STRUCT_GT_HUMAN_3OF4",
+   "null": "fewer than 3 dev families with struct - human >= 0.05",
+   "alt": ">= 0.05 in >= 3 of 4 dev families and none regresses by > 0.03"
+  },
+  {
+   "id": "H9_MULTIGEN_G4_GT_G1",
+   "null": "credit G4 - G1 <= 0",
+   "alt": ">= 0.05, Holm"
+  },
+  {
+   "id": "H11_NO_REGRESSION",
+   "null": "any family credit < human - 0.03",
+   "alt": "none does"
+  },
+  {
+   "id": "H12_NO_ADMISSION_ON_SHUFFLED_LABELS",
+   "null": "admissions on shuffled labels > 0",
+   "alt": "== 0"
+  },
+  {
+   "id": "H13_EXTERNAL_REPRODUCTION",
+   "null": "no outside attestation",
+   "alt": "one signed attestation"
+  }
+ ]
+}

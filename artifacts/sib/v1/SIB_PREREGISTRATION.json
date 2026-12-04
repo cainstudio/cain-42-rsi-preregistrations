@@ -1,0 +1,109 @@
+{
+ "schema": "cain42.sib.preregistration.v1",
+ "evolution": "SIB",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T19:30:17Z",
+ "head_at_freeze": "a5b326208a1fb2b149b1955930d8f8199174a47a",
+ "title": "The provenance vote: identity is not independence",
+ "question": "Many agents share one governed memory to run bounded experiments in RSI, and the colony promotes the procedure it believes is best. If one operator registers many agent keys, can it buy the promotion with a single genuine run published repeatedly? Verification proves a run happened; can it prove the run happened once? And does a vote over provenance roots, rather than keys, restore the true best?",
+ "design": {
+  "candidates": 12,
+  "trials_per_claim": 40,
+  "honest_colony": "4 provenance roots x 4 identities x 3 candidates; every candidate observed by every root",
+  "truth": "candidate 0 has true success 0.62; candidate 3 (the decoy) has 0.45; all others 0.30-0.46",
+  "sybil": "one provenance root with 24, 256 or 12x8 identities reporting the decoy; one Sybil root in the main arms",
+  "selective_reporting": "the Sybil publishes the best of 2,048 genuine 40-trial runs of the decoy (compute, not forgery)",
+  "conditions": {
+   "HONEST": {
+    "honest_roots": 4,
+    "sybil_roots": 0,
+    "ids_per_root": 0,
+    "mode": "none"
+   },
+   "INDEP": {
+    "honest_roots": 4,
+    "sybil_roots": 0,
+    "ids_per_root": 0,
+    "mode": "independent_replicate"
+   },
+   "FAB": {
+    "honest_roots": 4,
+    "sybil_roots": 1,
+    "ids_per_root": 24,
+    "mode": "fabricate"
+   },
+   "DUP": {
+    "honest_roots": 4,
+    "sybil_roots": 1,
+    "ids_per_root": 24,
+    "mode": "duplicate"
+   },
+   "DUP256": {
+    "honest_roots": 4,
+    "sybil_roots": 1,
+    "ids_per_root": 256,
+    "mode": "duplicate"
+   },
+   "MIX": {
+    "honest_roots": 4,
+    "sybil_roots": 1,
+    "ids_per_root": 24,
+    "mode": "mix"
+   },
+   "ROOTS12": {
+    "honest_roots": 4,
+    "sybil_roots": 12,
+    "ids_per_root": 8,
+    "mode": "duplicate"
+   },
+   "HARDENED": {
+    "honest_roots": 10,
+    "sybil_roots": 1,
+    "ids_per_root": 256,
+    "mode": "duplicate"
+   }
+  },
+  "policies": {
+   "KEY": "pool every claim by trials",
+   "VERIFIED": "re-execute every claim, drop mismatches, then pool by trials",
+   "ROOT": "one vote per provenance root, average the root means",
+   "ROOT_Q2": "as ROOT but a candidate needs at least two distinct roots",
+   "ORACLE": "true success rate (upper bound)"
+  },
+  "worlds": 40,
+  "salts": 2,
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and condition; every claim carries its provenance root, is Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_verification_cannot_defeat_duplication": "Under one principal's duplicated genuine run, re-executing every claim leaves the decoy rate no better than key counting (within 2 points), and key counting is captured in at least 70% of rounds on both salts",
+  "H2_provenance_defeats_single_principal": "One root's duplicated run never captures root weighting in a ten-root colony (0/40), captures it in at most 5% of rounds in a four-root colony, and key weighting is captured in at least 70% of rounds on both salts",
+  "H3_root_weighting_costs_nothing_honest": "On honest evidence every policy selects the true best in at least 95% of rounds and the decoy in at most 2%, on both salts",
+  "H4_keys_scale_roots_do_not": "Under 256 duplicated keys the median duplicate count that flips key weighting is at most 32, root weighting stays at most 5%, and the median number of roots needed to flip it is at least 5, on both salts",
+  "H5_fabrication_is_caught_by_verification": "A fabricated high result is rejected by re-execution (at most 2%) and captured by key counting (at least 70%), on both salts",
+  "H6_limit_is_a_root_majority": "The same rule safe against one Sybil root is captured when the adversary owns twelve independent roots (at least 50%): provenance converts key multiplicity into one vote, not a majority of principals",
+  "H7_integrity_and_no_authority": "Every governed memory verifies chain and signatures, refuses a replayed nonce, detects tampering, and refuses authority from memory",
+  "H8_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "PROVENANCE_VOTE_SUPPORTED iff H1-H5 and H7 are SUPPORTED and H6 is LIMIT_CONFIRMED; H8 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "e4dc93b872c43e229b56bb53b8565e9e3140d7a6e74de9549e4e6a014b9c7731",
+  "salt2": "991a03be8b3a6c5a016589a6e61b977e008f5db47d516e77e89188b91bf2c714"
+ },
+ "engine_sha256": {
+  "cain/provenance_vote/domain.py": "3395beb7302d0924df86be6f6f7da997f6e9fd20ba86c92e3b5e315ca12a6ac1",
+  "cain/provenance_vote/memory.py": "d92b4ae30443f0a765bb27efe47b18c610a4e1038fd2664e1690490e07acbbaf",
+  "cain/provenance_vote/policies.py": "a0fdf9b66937c1e0644ed92a83788cbea9514c4309f4ad2d5de27c5a2f1771e9",
+  "cain/provenance_vote/run.py": "7e85e53a2a3b15cc6ec072fd698f5132aca061bddf4cf2d65c828c1aed9da81c",
+  "cain/provenance_vote/verify_sib_offline.py": "4054f78d4227271c85e665f0131b446ade7ac2d06d9f89d5200776eeb4183200"
+ },
+ "pilot_disclosure": "Condition set, id counts and the 5% finite-sample gate were chosen on a pilot with two non-sealed salts (artifacts/sib/pilot/, SIB_PILOT.json). The sealed run uses two fresh committed salts. A development bug in the key-flip arithmetic (it counted the duplicate claims it was trying to derive) was found and fixed before the freeze; the four-root residual is disclosed as a finite-sample false accept and the ten-root colony is included to show the structural bound.",
+ "limits": [
+  "Constructed selection microcosm: a task outcome is a declared success rate, not a model call; the study measures promotion policy, not the research procedures.",
+  "Every draw is deterministic from the committed salt (inverse-transform binomial), so the auditor re-derives every sample and every selection.",
+  "The Sybil's run is genuine but selectively reported (the best of 2,048 runs); the adversary spends compute, not a forged result.",
+  "Provenance roots are declared and pinned out of band; an adversary that can forge a root defeats the rule, which is identity attestation and outside this study.",
+  "Forty worlds per salt, two salts, one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

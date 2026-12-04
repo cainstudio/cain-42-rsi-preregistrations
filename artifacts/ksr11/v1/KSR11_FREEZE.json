@@ -1,0 +1,20 @@
+{
+ "schema": "cain42.ksr11.freeze.v1",
+ "frozen_at": "2026-12-01T21:26:18Z",
+ "preregistration_sha256": "471c9f92667bb1b625be5a69e4a4c049b0e3af74063fa28931fc3e7ca5b5d8bc",
+ "salt_commitments": [
+  "d33ff069e46cc5b75805e7d5842a2ff68e9f61b22486d53e93ec7b53c94cb876",
+  "732b9f41e98a54b4e05876d78a6ab0e6eca34cd7dd33b0529f9e112fafaa4a02",
+  "624f6f9f596a4aeb2303c3ca02569a9cccecb2fb7778975b021ec5fbaa77aa1e"
+ ],
+ "engine_sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "adversarial_challenge.py": "1e8b18209c178613a30dea5de0c3980ebe2fafcde06970a0ae3680d6e498de28",
+  "engine.py": "c042877c5b3c71e1b027a91ccc66e70ce722d520b2e67514113b46b271cb9dbc",
+  "forensic_reconcile.py": "b083d423b4e44bee335ca8572c443213608bdef033b71d50b2877231b293b602",
+  "live_factorial_campaign.py": "5d1ba4fb9aed809943693899c160b19990fdf957efc133d0f21fb0a19c2bdb6a",
+  "macros.py": "8852be9bb9042c9eeae23bf034cfbefdbafd142fc878a6406540e3db4a116aa4",
+  "run.py": "af4f5569732263717c307b96830ffe5bae8fbd5621758b13ee583a3fb23d73e3",
+  "structural_engine.py": "9abeeeb18fd3a7509730907e4afd222fcc0415d944b69b163e95953dbdad046a"
+ }
+}

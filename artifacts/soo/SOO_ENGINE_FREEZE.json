@@ -1,0 +1,14 @@
+{
+ "prereg_sha256": "b354dfa81e3bedd5201b1dd9c804bd2e0d7719716e99c8ade3c1b788428fa9b6",
+ "engine": {
+  "cain/self_originating/lab.py": "ef302cc1bb9d1caa0d380f23458ec715122b287354b5357c7a0d4e373a94f3b3",
+  "cain/self_originating/caps.py": "47c91fa2885c79ad74cd51e5dca241591c655bd452b091baf1faa1faaaddb916",
+  "cain/self_originating/organism.py": "1bbb14baf74bc862186ebc12f65d3a0d8652c98cd35df9fbd41aad80de1e5d8c",
+  "cain/self_originating/campaign.py": "e97f1406f50ba29e8288580f8a74c44e886b48e39d86a9f788d0150ae9084805",
+  "cain/self_originating/run.py": "1c8a1459871f9d1344a8531fbb94b75d39187dafb604dd170a2e652c1c2789e0",
+  "cain/self_originating/verify_soo_offline.py": "ed72304fded0204fca2dd206d58468125e2124420bf193cc4f4fb464c1b2dd25",
+  "cain/world_model/learners.py": "aa09fea20f723cc3c2e7ea2d56a169b24982d0805b0a53b5fe286f5d36ac46e9",
+  "cain/closed_loop_wm/store.py": "b32e1cdf7a5886a478fb1e25ba7b2d404bf7df32d12f2493caf510b52b39f01b"
+ },
+ "frozen_at": "2026-11-29T10:10:04Z"
+}

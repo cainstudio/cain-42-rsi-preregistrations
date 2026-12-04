@@ -1,0 +1,64 @@
+{
+ "schema": "cain42.ksr13.preregistration.v1",
+ "study": "KSR-13",
+ "frozen_at": "2026-12-01T21:49:19Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "questions": [
+  "Does an INT-mined structural shape transfer to BOOL without BOOL-specific mining?",
+  "Does a second operator generation, mined from the first generation's improved solutions, improve held-out performance?",
+  "Is the BOOL random-operator control explained by operator depth?"
+ ],
+ "design": {
+  "salts": 4,
+  "dev": 40,
+  "heldout": 200,
+  "budget": 600,
+  "transfer_arms": [
+   "BASE",
+   "TRANSFER_SHAPE",
+   "BOOL_MINED",
+   "RANDOM_DEEP",
+   "RANDOM_SHALLOW"
+  ],
+  "recursion_arms": [
+   "BASE",
+   "G1",
+   "G2"
+  ],
+  "sesoi": 0.05
+ },
+ "hypotheses": [
+  {
+   "id": "T1",
+   "null": "transfer < bool_mined - 0.02",
+   "alt": "transfer >= bool_mined - 0.02"
+  },
+  {
+   "id": "T2",
+   "null": "transfer - random_deep < 0.05",
+   "alt": ">= 0.05"
+  },
+  {
+   "id": "R1",
+   "null": "G2 - G1 < 0.05",
+   "alt": ">= 0.05, both domains"
+  },
+  {
+   "id": "R2",
+   "null": "G1 - BASE < 0.05",
+   "alt": ">= 0.05, both domains"
+  },
+  {
+   "id": "C1",
+   "null": "random_deep - random_shallow < 0.05",
+   "alt": ">= 0.05"
+  }
+ ],
+ "failure": "MDE > 0.05 or a failed gated contrast => NOT_SUPPORTED; no recursive claim without R1.",
+ "salts": [
+  "57fdeb4116e826f68342fbe154467cb2",
+  "f21222892987d800d6a8d184cc5d76ad",
+  "06584317179f02045ee1534b6e030144",
+  "02326859e52283a49acfd3756cd7589c"
+ ]
+}

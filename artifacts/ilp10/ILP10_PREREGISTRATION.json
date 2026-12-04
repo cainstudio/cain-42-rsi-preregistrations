@@ -1,0 +1,33 @@
+{
+ "disclosure": "constructed decision families; efficiency objective; 0 model calls; one host",
+ "engine_sha256": {
+  "cain/lemma_engine/foundry.py": "76acf8b3909e697342de8b1b3e3f99104b4dc893d4fed9fe923ff0e51590c7a1",
+  "cain/lemma_engine/research.py": "1b878a9611de9de1abca10b86740616b3e566bf0f95fbc5bfe787825613ff091"
+ },
+ "frozen_at": "2026-11-29T18:20:45Z",
+ "hypotheses": {
+  "H1_level1": "F1 beats F0 on the held-out set, both salts",
+  "H2_level2": "F2 beats F1 on the held-out set, both salts (a tie is a plateau)",
+  "H3_separation": "no data used to evaluate was used to select"
+ },
+ "levels": {
+  "F0": "fixed declaration rule",
+  "F1": "best rule under the original scorer on DEV-A",
+  "F2": "rule induced by the scorer that generalises best on DEV-B"
+ },
+ "salt_commitments": {
+  "a": "02ecfabe2a051ae86eb1ff0d51f3e27c90dd8f5f47317f2734a6a21569e22ebf",
+  "b": "4600d30c9af5d1f747c1e484f8483b9422f4996d3027ea1a1aee6068e99cace4"
+ },
+ "schema": "cain42.ilp10.prereg.v1",
+ "scorers": [
+  "S0_mean",
+  "S1_worst",
+  "S2_penalised"
+ ],
+ "separation": "DEV-A chooses the rule; DEV-B chooses the scorer; HOLDOUT evaluates once",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "ILP-10",
+ "title": "Recursive foundry: improve the chooser, then improve how the chooser is chosen",
+ "verdict_rule": "ILP10_RECURSIVE_FOUNDRY iff H1 and H2; H1 alone is reported as LEVEL1_ONLY"
+}

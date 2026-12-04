@@ -1,0 +1,8 @@
+{
+ "schema": "cain42.e384m.freeze.v1",
+ "evolution": "E382-M",
+ "frozen_at": "2026-11-26T18:40:48Z",
+ "preregistration_sha256": "e51670cea2be3189e49c1f8adcdacfc88d669777af73daa5b6fd3f1d6fb41566",
+ "head_at_freeze": "fce08e1ccc49700e7a7f72f6d71f0eef56ea1517",
+ "note": "salts committed before any run"
+}

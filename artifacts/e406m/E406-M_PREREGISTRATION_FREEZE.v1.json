@@ -1,0 +1,8 @@
+{
+ "schema": "cain42.e406m.freeze.v1",
+ "evolution": "E406-M",
+ "frozen_at": "2026-11-27T12:00:46Z",
+ "preregistration_sha256": "01d6c57e5b275f322640421de3224e27968b87d96d21111715b57b07f283dab1",
+ "head_at_freeze": "7990040e68e775d74dc9b712ea5744bc58f6c42f",
+ "note": "design, thresholds and hypotheses frozen before the run"
+}

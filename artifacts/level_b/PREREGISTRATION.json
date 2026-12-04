@@ -1,0 +1,45 @@
+{
+ "design": {
+  "arms": [
+   "FROZEN",
+   "OWN",
+   "CLADE",
+   "RANDOM"
+  ],
+  "candidate_evals_per_gen": 8,
+  "endpoint": "sealed AUC, mean solve rate over generations 1..6 on 32 fixed tasks",
+  "equal_budget": "every arm runs 8 candidate generations per generation; apply costs one more for all",
+  "generations": 6,
+  "lineages_per_salt": 32,
+  "paired_unit": "lineage (same world and streams)",
+  "salts": 2,
+  "selection": "dev-stream yield only; the sealed set is never read while choosing"
+ },
+ "engine_sha256": {
+  "cain/level_e/engine.py": "cb48e4f4dd7eeb18d158dce7e31cf206625ca18641d5ca5711d3044bd017a465",
+  "cain/level_e2/engine2.py": "bf6ae75b39c70d2f7fa2d4308fdba12c3238e58a4a5cdefdc7c02dace29fe803"
+ },
+ "frozen_at": "2026-11-30T10:35:48Z",
+ "hypotheses": {
+  "H1_first_order": "OWN - FROZEN >= 0.05",
+  "H2_second_order": "CLADE - OWN >= 0.05",
+  "H3_vs_random": "OWN - RANDOM >= 0.05",
+  "H4_decidable": "MDE <= 0.05 on every contrast"
+ },
+ "limits": [
+  "constructed permutations; declared 5,400-config space",
+  "selection uses the same dev distribution as the applied generation",
+  "one host; same team; no external reviewer; not AGI"
+ ],
+ "question": "At an equal evaluation budget, does an adaptive research process beat a frozen one, and does descendant productivity beat own score?",
+ "rule": "per contrast: CONFIRMED if mean>=SESOI and MDE<=SESOI; INFORMATIVE_NULL if |mean|<SESOI and MDE<=SESOI; UNDERPOWERED if MDE>SESOI; NEGATIVE if mean<=-SESOI and |mean|>=MDE",
+ "salt_commitments": {
+  "salt_1": "21c65f5d33f18ee54a9e3082ec5d94879bef295ef279a9ec429a0544b6a0c232",
+  "salt_2": "e7ced03fe95ac3c4a77b63ac56446e6a3e34df857361a671d450e5d6245836b1"
+ },
+ "schema": "cain42.b1.prereg.v1",
+ "sesoi": 0.05,
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "B-1",
+ "test": "paired mean difference; sd; MDE = 2.802*sd/sqrt(n); one-sided sign test; 95% bootstrap CI"
+}

@@ -1,0 +1,8 @@
+{
+ "schema": "cain42.e355.freeze.v1",
+ "evolution": "E355",
+ "frozen_at": "2026-11-26T12:40:27Z",
+ "preregistration_sha256": "cfa65aacd151c90084dd5d98718ec7784b161e66bae8ae6f9e3691cb0227386e",
+ "head_at_freeze": "74bb3fe17971140b408861972b5ebb1920e3765c",
+ "note": "the salts were generated and committed before any world or episode existed Engine hash amended before any episode (D1)."
+}

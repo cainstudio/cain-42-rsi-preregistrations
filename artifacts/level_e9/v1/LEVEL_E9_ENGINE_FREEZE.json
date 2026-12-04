@@ -1,0 +1,13 @@
+{
+ "schema": "cain42.level_e9.freeze.v1",
+ "preregistration_sha256": "071bfe2cac6875c75e84e9c05fa480557c61cc7b5a621b7d0fa197acd65185bf",
+ "engine_sha256": {
+  "cain/level_e9/domain.py": "07d26dab738d59ec8cf81c023ecb286088153c9bbfac91ba16a10b352a640e38",
+  "cain/level_e9/meta.py": "07977fbd766524f0653b6ff7f1438b36af5cb93a93346c51ffcc0897658f05c6",
+  "cain/level_e9/run.py": "d9122425747e04ac6d6fdbd5fba14807fcbd21f406dd2bffd24699164e454fd8"
+ },
+ "salt_commitment": "df65c3ace9b60415f57f6aacdd354897257203697fa2786bdd419c723f91dee1",
+ "n_per_salt": 360,
+ "frozen_at": "2026-12-01T10:41:08Z",
+ "note": "sealed salts are in SALTS.private.json (0600); the commitment is public"
+}

@@ -1,0 +1,50 @@
+{
+ "cost": {
+  "api_usd": 0.0,
+  "model_calls": 0
+ },
+ "created_at": "2026-12-01T02:55:00Z",
+ "design": {
+  "arms": [
+   "FROZEN",
+   "RANDOM",
+   "SEQ",
+   "ORACLE"
+  ],
+  "budget": 60,
+  "heldout_worlds": 40,
+  "mixtures": {
+   "H1": 0.5,
+   "H2": 0.3,
+   "dev": 0.5
+  },
+  "salts": [
+   "leve5-alpha",
+   "leve5-beta"
+  ],
+  "selector": "stage1 4 policies x 4 shared worlds; stage2 top2 x 10; stage3 top2 x 12; paired vs BASE",
+  "sesoi": 0.1,
+  "thetas": [
+   0.5,
+   0.85,
+   0.95,
+   0.999
+  ]
+ },
+ "hypotheses": {
+  "H1_seq_beats_random_H1": "SEQ - RANDOM >= 0.10 on H1, both salts",
+  "H2_seq_beats_random_H2": "the same on H2, both salts",
+  "H3_seq_beats_frozen": "SEQ - FROZEN >= 0.10 on both families, both salts",
+  "H4_budget_matched": "all three spend exactly 60",
+  "H5_seq_not_oracle": "SEQ is not the oracle on at least one salt",
+  "H6_replicated": "H1 and H2 hold on both salts"
+ },
+ "pilot_disclosure": "D0: the policy class and thresholds are carried from LEVEL-E4; the sequential schedule and the 60-evaluation budget were fixed before this sealed run, which uses two fresh salts.",
+ "prereg_sha256": "b688ae07f1a360dcbd9352bb57038b7549498c70db683757fcbdda3911a8e1a5",
+ "question": "Does a sequential, paired meta-selector produce better products than a matched random search over the same policy class at an equal 60-evaluation meta-budget?",
+ "schema": "cain42.level_e5.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "stop_rule": "one run on the frozen engine",
+ "study": "LEVEL-E5",
+ "title": "Reliable meta-selection with common random numbers at a fixed meta-budget"
+}

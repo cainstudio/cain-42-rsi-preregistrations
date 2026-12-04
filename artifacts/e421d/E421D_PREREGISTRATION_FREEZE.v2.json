@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.e421d.preregistration_freeze.v1",
+ "evolution": "E421-D",
+ "frozen_at": "2026-11-27T13:52:18Z",
+ "preregistration_sha256": "6ad1840d94320f957f82cd25f9cc456019ac1e1147e4d17edcbf655103e4cd9b",
+ "salt_commitments": {
+  "shared": "7f6c6e1036b3d877077e5744d3bf37d70612e3c4752f30a0a21956517379f561",
+  "salt1": "840c1827583682e272619b99cceb78241bc881715a833b38d000b21587a486c5",
+  "salt2": "591e7c814e9477dc0a7e06f82b13c51ee465c3b865d7f6ab5365196452fefd1c"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e421d/run.py": "c72e51623d6d35f9e8fac9fa03e24794dba4ee713767770c9b12e8fce1f05303",
+  "cain/cain2027/e403m/run.py": "fd8c49f6bbac74e04bb60aa5cc27b6d5e949c58f8566341649598c9734124091"
+ },
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "note": "Sealed salts generated and committed here, before the reported run."
+}

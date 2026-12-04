@@ -1,0 +1,9 @@
+{
+ "files": {
+  "cain/rsi_sixth/run.py": "a7b5622e7859e2dd3676171f23f13b5e4f6f3eb8d79cfd923b3d9817d31d5ebd"
+ },
+ "frozen_at": "2026-11-30T23:41:13Z",
+ "prereg_sha256": "1e83d9acf978a36a7e9167c35d9e196e6d5ebb959802f0cccbcae533fdb8f96a",
+ "schema": "cain42.rsi_sixth.engine_freeze.v1",
+ "study": "RSI-SIXTH"
+}

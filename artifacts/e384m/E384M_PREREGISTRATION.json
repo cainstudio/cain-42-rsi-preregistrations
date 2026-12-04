@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e384m.preregistration.v1",
+ "evolution": "E382-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:40:48Z",
+ "head_at_freeze": "fce08e1ccc49700e7a7f72f6d71f0eef56ea1517",
+ "title": "Durable Federated Governed Memory",
+ "question": "E382-F proved the federated boundary in memory; E383-M made a single domain durable. After a process restart, do the records, the scoped grant, the revocation and the nonce replay protection still hold?",
+ "scope": "a single-host reference implementation; evidence, not permission; not a distributed multi-host service",
+ "design": {
+  "domains": [
+   "A",
+   "B"
+  ],
+  "agents": [
+   "A1",
+   "A2",
+   "B1",
+   "B2"
+  ],
+  "records": {
+   "A": 10,
+   "B": 6
+  },
+  "grant": {
+   "kinds": [
+    "action",
+    "result"
+   ],
+   "mission": "m1"
+  },
+  "salts": 2,
+  "clock": 1800000000
+ },
+ "hypotheses": {
+  "H1_records_survive_restart": "after 3 restarts: 16 records, both chains valid, sequence contiguous",
+  "H2_grant_survives_restart": "the scoped A-to-B grant still exposes 10/10 A records after restart",
+  "H3_revocation_survives_restart": "after revocation and a restart, B sees 0 A records",
+  "H4_replay_refused_after_restart": "a nonce used before the restart is refused after it",
+  "H5_cross_write_refused": "cross-domain writes are refused",
+  "H6_grant_failures_and_tamper": "forged/expired/wrong-grantee grants expose 0; a direct flip is detected and the restore is clean",
+  "H7_no_authority": "every hit is non-authorizing",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e384m/run.py": "6d2f91cfe55d82461c3ef5592ba59b3db02c23bb7c34b41f9377ff9564ceb430"
+ },
+ "salt_commitment_sha256": {
+  "primary": "27c98c5264730530e18819d7a2a83296869a52fcd0c6ab1cedfcfb5096aee357",
+  "replication": "65d1a7b9f90d56169675e2a10e29ab79434c7ed2b91447c9fa4bfa6f9c1d6d53"
+ },
+ "limits": [
+  "constructed agents/records on one host",
+  "grant is a read scope, not a trust transfer",
+  "tamper is detected on read, not prevented",
+  "two domains in one store, not a distributed guarantee",
+  "0 model calls; engine source withheld; external reviewer NOT OBTAINED"
+ ]
+}

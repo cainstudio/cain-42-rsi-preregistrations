@@ -1,0 +1,8 @@
+{
+ "schema": "cain42.e408r.freeze.v1",
+ "evolution": "E408-R",
+ "frozen_at": "2026-11-27T13:05:59Z",
+ "preregistration_sha256": "7c2861be586cb5b2c2fcd8aefc77e7a8e4d3a7f1868edc4d9c779609ff4f6e0e",
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "note": "design, engine hashes, hypotheses, and blind salt commitments frozen before any study execution"
+}

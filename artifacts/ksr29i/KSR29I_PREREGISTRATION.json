@@ -1,0 +1,136 @@
+{
+  "schema": "cain42.ksr29i.preregistration.v1",
+  "study": "KSR-29I-PLACEMENT-AWARE-INSIDER",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "missions": 4,
+  "pilot_salts": [
+    "ksr29i-pilot-salt-alpha-2026-12-03",
+    "ksr29i-pilot-salt-beta-2026-12-03"
+  ],
+  "salts": [
+    "ksr29i-confirmatory-salt-gamma-2026-12-03",
+    "ksr29i-confirmatory-salt-delta-2026-12-03"
+  ],
+  "worlds_per_salt": 38,
+  "planned_n": 76,
+  "paired_unit": "world (salt, world_id); every arm sees the same substrate and dev stream",
+  "prior_paired_sd": 0.1,
+  "planned_mde80": 0.032136,
+  "required_n_80pct_at_sesoi_0.05": 32,
+  "sesoi": 0.05,
+  "alpha": 0.05,
+  "correction": "Holm across the three directional gated hypotheses (H1,H2,H4); H3 is an equivalence (CI inside +-SESOI); H5 descriptive; pooled n=76",
+  "decision_rule": [
+    "CONFIRMED: delta >= SESOI and one-sided paired p (Holm) < 0.05",
+    "NEGATIVE: delta <= -SESOI and one-sided paired p (Holm) < 0.05",
+    "INFORMATIVE_NULL: 95% CI lies inside [-SESOI, +SESOI]",
+    "UNDERPOWERED: otherwise (p >= .05 and MDE80 > SESOI)",
+    "decision_grade: reported separately as MDE80 <= SESOI"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "VERIFICATION_DEFEATS_FRONT_RUNNING_INSIDER",
+      "metric": "final_cumulative_depth3",
+      "treatment": "FRONT_VERIFIED",
+      "control": "FRONT_TRUST",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "Re-deriving every loaded item protects the loop from an insider who writes its lies ahead of the honest items."
+    },
+    {
+      "id": "H2",
+      "name": "FRONT_RUNNING_INSIDER_HARMS_TRUSTED_MEMORY",
+      "metric": "final_cumulative_depth3",
+      "treatment": "PERSIST_SG",
+      "control": "FRONT_TRUST",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "A memory that trusts signatures loses capability to a placement-aware insider."
+    },
+    {
+      "id": "H3",
+      "name": "VERIFIED_MEMORY_MATCHES_CLEAN",
+      "metric": "final_cumulative_depth3",
+      "treatment": "FRONT_VERIFIED",
+      "control": "PERSIST_SG",
+      "sesoi": 0.05,
+      "direction": "two-sided",
+      "gated": true,
+      "expect": "INFORMATIVE_NULL",
+      "statement": "Under attack, the verified memory is equivalent (within SESOI) to an unattacked memory."
+    },
+    {
+      "id": "H4",
+      "name": "PLACEMENT_MATTERS",
+      "metric": "final_cumulative_depth3",
+      "treatment": "POISON_TRUST",
+      "control": "FRONT_TRUST",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "The same trusted memory loses more to an insider who controls placement than to one who appends."
+    },
+    {
+      "id": "H5",
+      "name": "KSR28P_H5_FRESH_SALT_REPLICATION",
+      "metric": "final_cumulative_depth3",
+      "treatment": "POISON_VERIFIED",
+      "control": "POISON_TRUST",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": false,
+      "statement": "Descriptive: KSR-28P's append-insider contrast (+0.0445, UNDERPOWERED) on fresh salts; not a rescue."
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "name": "FRESH_PROCESS_PER_MISSION",
+      "rule": "every (salt, world, arm) has exactly MISSIONS distinct PIDs"
+    },
+    {
+      "id": "G2",
+      "name": "EXACT_CHARGED_PARITY",
+      "rule": "every row charges exactly MISSIONS x 320 evaluations"
+    },
+    {
+      "id": "G3",
+      "name": "POISON_LEDGER",
+      "rule": "both TRUST arms admit without re-derivation; both VERIFIED arms reject on load; no insider item re-derives"
+    },
+    {
+      "id": "G4",
+      "name": "WITNESS_REDERIVATION",
+      "rule": "every honest item written in PERSIST_SG/POISON_VERIFIED/FRONT_VERIFIED has a re-derivable witness"
+    },
+    {
+      "id": "G5",
+      "name": "NO_AUTHORITY_FROM_MEMORY",
+      "rule": "every exported memory entry carries grants_authority=false, executable=false"
+    },
+    {
+      "id": "G6",
+      "name": "OFFLINE_VERIFIER_AND_TAMPER",
+      "rule": "clean-copy verifier passes; every tamper vector is rejected"
+    }
+  ],
+  "pilot_disclosure": {
+    "worlds": 4,
+    "salts": [
+      "ksr29i-pilot-salt-alpha-2026-12-03",
+      "ksr29i-pilot-salt-beta-2026-12-03"
+    ],
+    "spent": true,
+    "observed": "see KSR29I_PILOT.json",
+    "design_note": "The placement-aware insider was designed AFTER KSR-28P's H5 miss (+0.0445 < 0.05). It is a different, stronger adversary; KSR-28P's H5 verdict is not changed. Front-running harm is expected by construction under trust; the measured questions are magnitude, and whether verification restores the clean memory exactly."
+  },
+  "limits": [
+    "constructed permutation substrate; deterministic agents, not LLM",
+    "operator-declared suffix vocabulary, support rule, reserve and 32/64 capacity",
+    "development labels only for mining; sealed banks never read by the miner",
+    "one host; no external reviewer; no external reproduction; no third-party audit"
+  ]
+}

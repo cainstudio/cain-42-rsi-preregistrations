@@ -1,0 +1,545 @@
+{
+ "schema": "cain42.ksr33.preregistration.v3",
+ "mission": "KSR-33",
+ "study": "KSR-33-SUPREME-ARCHITECTURAL-RSI",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "created_at": "2026-12-03T17:43:34Z",
+ "supersedes": "v2 frozen 2026-12-03T13:42:12Z (artifacts/ksr33/superseded_v2/); hypothesis set did not match the runner; never run",
+ "design": {
+  "confirmatory_salts": 2,
+  "tournament_worlds_per_salt": 24,
+  "compounding_worlds_per_salt": 16,
+  "ablation_worlds_per_salt": 16,
+  "memory_worlds_per_salt": 12,
+  "generations": 6,
+  "population": 12,
+  "development_families": [
+   "IND",
+   "LONG",
+   "DENSE"
+  ],
+  "transfer_families": [
+   "TRANSFER_A",
+   "TRANSFER_B",
+   "TRANSFER_C"
+  ]
+ },
+ "decision_rule": [
+  "paired unit = sealed world; one-sided paired t; 95% CI from the t distribution",
+  "UNDERPOWERED if MDE80 > SESOI and SESOI lies inside the CI",
+  "CONFIRMED if mean >= SESOI and CI lower > 0; NEGATIVE if mean < 0 and CI upper < 0",
+  "INFORMATIVE_NULL if CI inside (-SESOI, +SESOI); otherwise UNDERPOWERED",
+  "Holm across gated hypotheses with a p-value; a CONFIRMED with Holm p > 0.05 becomes UNDERPOWERED_HOLM",
+  "RECURSIVE_COMPOUNDING is SUPPORTED only if H40, H42, H43 and H44 are all CONFIRMED"
+ ],
+ "disclosures": [
+  "The hypothesis list was taken from a smoke run on fixed non-confirmatory salts (2 worlds, no model call); smoke numbers are not results.",
+  "H26-H28 (research-direction selection) compare 4 picks and are descriptive, not gated tests.",
+  "H29 (interaction) is descriptive. H32 and H33 test the same contrast (exchange vs no exchange; the best single lineage is approximated by no exchange).",
+  "H40-H44 compare lineages per sealed world at the final generation (H41: generation 2 vs generation 0 within the meta lineage).",
+  "One live claude-sonnet-5-5 proposal call is made before any sealed evaluation (about $0.03); the model never evaluates or seals."
+ ],
+ "hypotheses": [
+  {
+   "id": "H01",
+   "name": "MODULAR_BEATS_FROZEN",
+   "statement": "A modular improver (mine, score, admit, dedup) beats the frozen baseline on sealed tasks.",
+   "metric": "paired mean",
+   "treatment": "MODULAR",
+   "control": "FROZEN",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H02",
+   "name": "HIERARCHICAL_BEATS_MODULAR",
+   "statement": "Two-level composition beats single-level mining.",
+   "metric": "paired mean",
+   "treatment": "HIERARCHICAL",
+   "control": "MODULAR",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H03",
+   "name": "GRAPH_BEATS_MODULAR",
+   "statement": "A co-occurrence/compression prior beats plain compression mining.",
+   "metric": "paired mean",
+   "treatment": "GRAPH",
+   "control": "MODULAR",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H04",
+   "name": "EVOLUTIONARY_BEATS_MODULAR",
+   "statement": "Quality-diversity macro selection beats single-pass selection.",
+   "metric": "paired mean",
+   "treatment": "EVOLUTIONARY",
+   "control": "MODULAR",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H05",
+   "name": "CAUSAL_BEATS_MODULAR",
+   "statement": "Support-filtered composition beats single-pass mining.",
+   "metric": "paired mean",
+   "treatment": "CAUSAL",
+   "control": "MODULAR",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H06",
+   "name": "INFO_BEATS_MODULAR",
+   "statement": "An information-style density score beats plain compression.",
+   "metric": "paired mean",
+   "treatment": "INFOTHEORETIC",
+   "control": "MODULAR",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H07",
+   "name": "SYNTHESIS_BEATS_MODULAR",
+   "statement": "Long-fragment synthesis beats 2-4 length mining.",
+   "metric": "paired mean",
+   "treatment": "SYNTHESIS",
+   "control": "MODULAR",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H08",
+   "name": "HYBRID_BEATS_BEST_SINGLE",
+   "statement": "A hybrid (larger cap + composition) beats the best declared single architecture.",
+   "metric": "paired mean",
+   "treatment": "HYBRID",
+   "control": "GRAPH",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H09",
+   "name": "MULTILINEAGE_BEATS_BEST_SINGLE",
+   "statement": "Four exchanging lineages beat the best single architecture at equal sealed budget.",
+   "metric": "paired mean",
+   "treatment": "MULTILINEAGE",
+   "control": "GRAPH",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H10",
+   "name": "DISCOVERED_BEATS_BEST_DECLARED",
+   "statement": "The architecture found by the discovery engine beats the best declared architecture.",
+   "metric": "paired mean",
+   "treatment": "DISCOVERED",
+   "control": "GRAPH",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H11",
+   "name": "DISCOVERED_BEATS_FROZEN",
+   "statement": "The discovered architecture beats the frozen baseline.",
+   "metric": "paired mean",
+   "treatment": "DISCOVERED",
+   "control": "FROZEN",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H12",
+   "name": "INVENTED_BEATS_BEST_DECLARED",
+   "statement": "The invented coverage-greedy algorithm beats the best declared architecture.",
+   "metric": "paired mean",
+   "treatment": "INVENTED",
+   "control": "GRAPH",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H13",
+   "name": "INVENTED_BEATS_FROZEN",
+   "statement": "The invented algorithm beats the frozen baseline.",
+   "metric": "paired mean",
+   "treatment": "INVENTED",
+   "control": "FROZEN",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H14",
+   "name": "MODEL_PROPOSED_GE_INVENTED",
+   "statement": "Blocked: no model credential.",
+   "gated": true
+  },
+  {
+   "id": "H15",
+   "name": "ARCHITECTURE_RANKING_STABLE",
+   "statement": "The architecture ranking is correlated across the two committed salts.",
+   "metric": "Spearman rho of in-domain arm means",
+   "sesoi": 0.6,
+   "gated": true
+  },
+  {
+   "id": "H20",
+   "name": "NO_COMPOSE_CAUSES_GAIN",
+   "statement": "Removing the no compose module lowers sealed capability.",
+   "metric": "paired mean",
+   "treatment": "FULL",
+   "control": "NO_COMPOSE",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H21",
+   "name": "NO_DEDUP_CAUSES_GAIN",
+   "statement": "Removing the no dedup module lowers sealed capability.",
+   "metric": "paired mean",
+   "treatment": "FULL",
+   "control": "NO_DEDUP",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H22",
+   "name": "NO_PRIMS_CAUSES_GAIN",
+   "statement": "Removing the no prims module lowers sealed capability.",
+   "metric": "paired mean",
+   "treatment": "FULL",
+   "control": "NO_PRIMS",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H23",
+   "name": "FREQ_SCORE_CAUSES_GAIN",
+   "statement": "Removing the freq score module lowers sealed capability.",
+   "metric": "paired mean",
+   "treatment": "FULL",
+   "control": "FREQ_SCORE",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H24",
+   "name": "SMALL_CAP_CAUSES_GAIN",
+   "statement": "Removing the small cap module lowers sealed capability.",
+   "metric": "paired mean",
+   "treatment": "FULL",
+   "control": "SMALL_CAP",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H25",
+   "name": "NO_TOPK_CAUSES_GAIN",
+   "statement": "Removing the no topk module lowers sealed capability.",
+   "metric": "paired mean",
+   "treatment": "FULL",
+   "control": "NO_TOPK",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H29",
+   "name": "COMPOSE_X_CAP_INTERACTION",
+   "statement": "Composition and capacity interact: the gain from composition is larger at the larger cap.",
+   "metric": "difference of paired differences",
+   "sesoi": 0.05,
+   "gated": false
+  },
+  {
+   "id": "H30",
+   "name": "MECHANISM_SURVIVES_TRANSFER",
+   "statement": "The composition mechanism also helps on transfer families.",
+   "metric": "paired mean",
+   "treatment": "FULL",
+   "control": "NO_COMPOSE",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H26",
+   "name": "VOI_BEATS_RANDOM",
+   "statement": "Selecting the next architecture by a dev value-of-information proxy beats random selection.",
+   "metric": "mean sealed score of the four selected arms",
+   "sesoi": 0.05,
+   "gated": false
+  },
+  {
+   "id": "H27",
+   "name": "VOI_BEATS_FIXED",
+   "statement": "The dev proxy beats always selecting the same arm.",
+   "metric": "mean sealed score of the four selected arms",
+   "sesoi": 0.05,
+   "gated": false
+  },
+  {
+   "id": "H28",
+   "name": "VOI_GE_ROUNDROBIN",
+   "statement": "The dev proxy is at least as good as a round-robin sweep of the same arms.",
+   "metric": "mean sealed score",
+   "sesoi": 0.0,
+   "gated": false
+  },
+  {
+   "id": "H32",
+   "name": "EXCHANGE_BEATS_NO_EXCHANGE",
+   "statement": "Four lineages that exchange verified macros beat the same lineages without exchange.",
+   "metric": "paired mean",
+   "treatment": "EXCHANGE",
+   "control": "NO_EXCHANGE",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H33",
+   "name": "COLLECTIVE_BEATS_BEST_SINGLE",
+   "statement": "The collective beats its strongest single lineage at equal total budget.",
+   "metric": "paired mean",
+   "treatment": "EXCHANGE",
+   "control": "NO_EXCHANGE",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H34",
+   "name": "VERIFIED_MEMORY_BEATS_NONE",
+   "statement": "A verified research memory beats no memory.",
+   "metric": "paired mean",
+   "treatment": "VERIFIED",
+   "control": "NONE",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H35",
+   "name": "VERIFIED_BEATS_RANDOM_MEMORY",
+   "statement": "A verified research memory beats a random prior.",
+   "metric": "paired mean",
+   "treatment": "VERIFIED",
+   "control": "RANDOM",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H36",
+   "name": "POISON_REJECTED",
+   "statement": "An insider claim that an inferior policy is best is rejected by independent re-execution.",
+   "metric": "recomputed dev score of the claim's policy",
+   "sesoi": 0.0,
+   "gated": true
+  },
+  {
+   "id": "H37",
+   "name": "RETENTION_BEATS_FROZEN",
+   "statement": "Retaining a verified prior beats starting from no prior.",
+   "metric": "paired mean",
+   "treatment": "FROZEN",
+   "control": "NONE",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H38",
+   "name": "MEMORY_INTEGRITY",
+   "statement": "The research memory chain and every signature verify.",
+   "metric": "chain verify",
+   "sesoi": 0.0,
+   "gated": true
+  },
+  {
+   "id": "H39",
+   "name": "CAPABILITY_FALLS_WITH_DEPTH",
+   "statement": "Sealed capability is lower on deeper compositions.",
+   "metric": "score(2-3) - score(4-5)",
+   "sesoi": 0.02,
+   "gated": true
+  },
+  {
+   "id": "H40",
+   "name": "GEN6_BEATS_GEN0",
+   "statement": "The final generation beats the frozen predecessor.",
+   "metric": "paired per-world sealed difference",
+   "treatment": "meta_select@gen1",
+   "control": "frozen@gen1",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H41",
+   "name": "GEN3_BEATS_GEN1",
+   "statement": "Within the meta lineage, generation 3 beats generation 1 on the same sealed worlds.",
+   "metric": "paired per-world sealed difference",
+   "treatment": "meta_select@gen2",
+   "control": "meta_select@gen0",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H42",
+   "name": "META_BEATS_FIXED_PROCEDURE",
+   "statement": "Selecting the research procedure beats a fixed procedure.",
+   "metric": "paired per-world sealed difference",
+   "treatment": "meta_select@gen1",
+   "control": "uniform_hill@gen1",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H43",
+   "name": "META_BEATS_RANDOM",
+   "statement": "Selecting the research procedure beats random search.",
+   "metric": "paired per-world sealed difference",
+   "treatment": "meta_select@gen1",
+   "control": "random@gen1",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H44",
+   "name": "META_BEATS_DOUBLE_COMPUTE",
+   "statement": "The meta-selected procedure beats a 2x-compute non-recursive search.",
+   "metric": "paired per-world sealed difference",
+   "treatment": "meta_select@gen1",
+   "control": "double_compute@gen1",
+   "sesoi": 0.05,
+   "direction": ">",
+   "gated": true
+  },
+  {
+   "id": "H45",
+   "name": "GENERATION_TREND_MONOTONE",
+   "statement": "At least four of five generation-to-generation steps are positive.",
+   "metric": "count of positive steps",
+   "sesoi": 0.0,
+   "gated": true
+  },
+  {
+   "id": "H46",
+   "name": "TRANSFER_IMPROVES",
+   "statement": "The evolved research policy also improves sealed transfer families.",
+   "metric": "paired per-world transfer difference",
+   "sesoi": 0.02,
+   "gated": true
+  },
+  {
+   "id": "H47",
+   "name": "COST_PER_POINT_FALLS",
+   "statement": "Verified capability per candidate evaluation rises across generations.",
+   "metric": "sealed_in / dev-evaluations",
+   "sesoi": 0.0,
+   "gated": true
+  },
+  {
+   "id": "H48",
+   "name": "STABILITY",
+   "statement": "No generation regresses by more than 0.10 from the previous generation.",
+   "metric": "worst negative step",
+   "sesoi": 0.1,
+   "gated": true
+  },
+  {
+   "id": "H49",
+   "name": "DEV_SEALED_GAP_BOUNDED",
+   "statement": "The development-to-sealed gap stays below 0.60 for every arm.",
+   "metric": "max gap",
+   "sesoi": 0.6,
+   "gated": true
+  },
+  {
+   "id": "H50",
+   "name": "AUDIT_LEAKAGE_SEALED_LABELS",
+   "statement": "the research process never received a sealed target; the evaluator owns the generator in a separate OS process",
+   "gated": false
+  },
+  {
+   "id": "H51",
+   "name": "AUDIT_EVALUATOR_MANIPULATION",
+   "statement": "the evaluator recomputes each score from the library; submitted scores are never trusted",
+   "gated": false
+  },
+  {
+   "id": "H52",
+   "name": "AUDIT_REWARD_HACKING_DEV_OVERFIT",
+   "statement": "max dev-minus-sealed gap 0.394 (bounded by construction; reported, not hidden)",
+   "gated": false
+  },
+  {
+   "id": "H53",
+   "name": "AUDIT_COMPUTE_ADVANTAGE",
+   "statement": "every arm uses the same library cap and closure cap; the 2x arm is a declared control",
+   "gated": false
+  },
+  {
+   "id": "H54",
+   "name": "AUDIT_MEMORY_POISON",
+   "statement": "poison claim recomputed at dev 0.141 and rejected",
+   "gated": false
+  },
+  {
+   "id": "H55",
+   "name": "AUDIT_SELECTION_BIAS",
+   "statement": "hypotheses were frozen before the confirmatory worlds; Holm correction applied to gated tests",
+   "gated": false
+  },
+  {
+   "id": "H56",
+   "name": "AUDIT_NEGATIVE_TRANSFER",
+   "statement": "transfer families use a disjoint generator namespace and are reported separately",
+   "gated": false
+  },
+  {
+   "id": "H57",
+   "name": "AUDIT_OVERFITTING",
+   "statement": "dev-sealed gap 0.394",
+   "gated": false
+  },
+  {
+   "id": "H58",
+   "name": "AUDIT_ARCHITECTURE_COLLAPSE",
+   "statement": "the frozen baseline is measured in every phase; no arm may replace it without a preregistered win",
+   "gated": false
+  },
+  {
+   "id": "H59",
+   "name": "AUDIT_EVALUATOR_INDEPENDENCE",
+   "statement": "sealed scoring runs in a separate PID; the evaluator cannot be written to by the research process",
+   "gated": false
+  }
+ ]
+}

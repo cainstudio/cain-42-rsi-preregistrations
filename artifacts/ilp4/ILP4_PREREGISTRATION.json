@@ -1,0 +1,33 @@
+{
+ "arms": [
+  "NONE",
+  "ATOMIC",
+  "DEPTH2",
+  "DEPTH8",
+  "MIXED"
+ ],
+ "design": "goal = 6 consensus wraps + 6 dual wraps, 1-step budget; per-kind composites cost ceil(6/d)+ceil(6/d) = at best 2; a mixed lemma spans both segments in 1",
+ "disclosure": "constructed chain family; the lazy model counts proof steps, not seconds; mixed lemma soundness follows inductively from the two verified shapes",
+ "engine_sha256": {
+  "cain/lemma_engine/core.py": "7dcdfe93b7d761a39b3c8ec1814f558ea9bb7aebc13124f72d21eb16bdcc1390",
+  "cain/lemma_engine/lazy.py": "4fce5a4610e36b529ca9a4465140ab15d4d22e14e26571db95f56bded1377443",
+  "cain/lemma_engine/mix.py": "9e4fcd5bca185a6e94c8a0f592e60c95e706b7d2394f772a0e651da249d849d9",
+  "cain/lemma_engine/policies.py": "a0ce1d8c3cd3ae66c533c200f1ca0b9ab1023afdf074c8470c6f8aa6836184b2"
+ },
+ "frozen_at": "2026-11-29T17:33:44Z",
+ "hypotheses": {
+  "H1_no_per_kind": "no per-kind arm solves any goal at a 1-step budget",
+  "H2_mixed": "the MIXED arm solves every goal",
+  "H3_gating": "the mixed lemma is constructible only when both kinds are admitted at segment depth",
+  "H4_governance": "no memory read grants authority; chain and attestation verify"
+ },
+ "salt_commitments": {
+  "a": "fdde95c626e0e6dc9a48d4e26da94bb837d2a69ebefb0877251c969566f4ac8c",
+  "b": "f2f16aba7fd19e55d530a8e727275261edae6348ef3ac7c45af64fee966570de"
+ },
+ "schema": "cain42.ilp4.prereg.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "ILP-4",
+ "title": "Cross-capability composition: a lemma that exists only after two capabilities are inherited",
+ "verdict_rule": "ILP4_CROSS_CAPABILITY_SUPPORTED iff H1 and H2 and H3"
+}

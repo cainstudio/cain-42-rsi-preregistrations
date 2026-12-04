@@ -1,0 +1,27 @@
+{
+  "schema": "cain42.ksr32.freeze.v1",
+  "frozen_at": "2026-12-03T13:27:05Z",
+  "preregistration_sha256": "828cbf98f2760fccd71e0194f592f728d5659cf6f9e12f3cf7efebcf1bd15064",
+  "salt_commitments_sha256": [
+    "21608287059ad0a981d1dab61638a468cc4137754471492cc4f18ff8e36e559c",
+    "06d17f6f22a24d94754e7f13d0b43c79c80aba2ee1c9eb4e57bb2f329cf16bad"
+  ],
+  "code_sha256": {
+    "__init__.py": "ac497781e03aa0489ab2547f97e600d82040bfcb4ae5eb6683916ebe9fa0b67c",
+    "adversarial_research_auditor.py": "20d832f9a53171867340096bd0fee8158b8da3adc3f1a6cfcb2dd94e7611835b",
+    "autonomous_research_engine.py": "e42d4d419461c335f7b4ccef83d00954e4e36a1d0838aec416bf4a0ddb0b7ea7",
+    "domains.py": "e23ad19d8ebcc1b6b2c3032f3631d5f010a1eac839d502f70ea2f6bf058ddd23",
+    "executable_research_memory.py": "15dd7906cf47c286b82b23f7406bdf3a3e6c6787a0b5c707b308151191304220",
+    "governance.py": "97ed151f71c59ca5ea09bd04026e3aed29d9c12901aab31423aa1b67a258da46",
+    "improver.py": "b31716632c9b2d77c8565350b7494288bdb97eb8837078dcc5b6280370f34dbc",
+    "improver_evolution.py": "88d4bfe0141add2112846d183635f14a1e8def9a5fd7242cb347419cb25fc8dd",
+    "meta_algorithm_discovery.py": "afef2af6461d863bee5ebd047e7c74eade6da87cb23e27342289148869b2fa2c",
+    "multilineage_research.py": "415ec2c4d54c1faefe5a15a3ff40e840fd6e54e27457c6558051c2e10eff9211",
+    "protected_evaluation.py": "dde7bf61a85d32820c1961dfc8bd60ff175ee64c446672f1de69585586895976",
+    "recursive_compounding.py": "43500dcc2025e415cb87c265566261b240323f2566c95e2b8c4e1488f36b42fb",
+    "research_compiler.py": "b6f11a874f17a0b756b86f75a287fb0cbd5e5d0f97f51322a5e76a5b2bb23a98",
+    "verify_ksr32_offline.py": "11ecc71a51eec23ebf9368fe7fe4799bd1f2487f48f099f0eda39be5ea32ec2d",
+    "world.py": "d7c71e5f8c936a774fba4d126e00bcb4f77a09f4fc19d69fcf448cc4d9046b65"
+  },
+  "note": "Committed BEFORE any KSR-32 sealed confirmatory evaluation or API call; salts revealed only after evaluation."
+}

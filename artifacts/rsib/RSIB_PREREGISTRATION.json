@@ -1,0 +1,57 @@
+{
+ "cost_estimate": {
+  "model_calls": 0,
+  "note": "deterministic policies; compute-only. If a model is used as an actor it must be declared and capped.",
+  "usd": 0.0
+ },
+ "design": {
+  "arms": [
+   "P0_base",
+   "P1_meta_improved",
+   "R_random_compute_matched",
+   "X2_double_budget_control"
+  ],
+  "controls": [
+   "R matches P1 on evaluations, differs only in selection rule",
+   "X2 gets twice the budget, guards the PRS-1 confound"
+  ],
+  "endpoint": "held-out score of the improvement produced by the campaign",
+  "held_out": "evaluate on task families the campaign never saw; separate seeds",
+  "paired_unit": "campaign (shared seeds, common random numbers across arms)",
+  "rule": "CONFIRMED if P1-P0 >= SESOI and >= MDE; INFORMATIVE_NULL if MDE < SESOI and |d| < SESOI; NEGATIVE if P1-P0 <= -SESOI and |d| >= MDE; else UNDERPOWERED",
+  "salts": 2,
+  "sesoi": 0.05
+ },
+ "freeze_condition": "planned_n = required_n for the sd observed in a 24-campaign pilot; freeze the file, then run sealed",
+ "frozen": false,
+ "gate": "RSD-1 (no MDE, no seal)",
+ "honesty_invariants": [
+  "constructed families",
+  "no customer workload",
+  "no external reviewer",
+  "no verdict without the four-outcome rule",
+  "MDE is a design quantity, not post-hoc power"
+ ],
+ "planned_n": null,
+ "power_table": {
+  "formula": "n = (2.802 * sd / SESOI)^2 at 80% power, two-sided 5%",
+  "required_n_per_arm": {
+   "sd_0.05": 8,
+   "sd_0.08": 21,
+   "sd_0.1": 32,
+   "sd_0.15": 71,
+   "sd_0.2": 126
+  }
+ },
+ "question": "Given a base research policy P0 that proposes experiment-selection strategies, does a policy that was improved on P0's own failure record (P1) produce a better successor than P0, at equal per-campaign evaluation budget?",
+ "risks": [
+  "a small observed sd can make n tiny and the test trivial - require at least 2 salts",
+  "equal compute must be counted in evaluations, not wall-clock",
+  "held-out families must be fixed before the run, not chosen after"
+ ],
+ "schema": "cain42.rsib.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RSI-B1",
+ "title": "Powered second-order RSI: does a meta-improved research policy produce better successors at equal compute?",
+ "why_now": "RSD-1 measured median MDE 16.4 points across 50 past contrasts; 80% could not detect a 5-point effect. Every prior meta claim (META-1 G3, PRS-1 I2/I3, E172) is therefore not decision-grade at this SESOI."
+}

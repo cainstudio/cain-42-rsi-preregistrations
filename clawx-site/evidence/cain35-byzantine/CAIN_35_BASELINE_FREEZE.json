@@ -1,0 +1,192 @@
+{
+  "baseline_freeze_id": "cain-35.0-baseline-freeze-20260917",
+  "baseline_version": "34.0.0",
+  "timestamp_iso": "2026-09-17T18:39:00Z",
+  "git": {
+    "commit": "0f6ef84aea2766b3a0dd6130ab130dc5fee17739",
+    "release_tag": "cain-34.0-production",
+    "branch": "main",
+    "classification": "PROVEN"
+  },
+  "docker_image": {
+    "image_tag": "cain-cluster-node:cain34-production-20260917",
+    "repo_digest": "cain-cluster-node@sha256:58ac30dbfacedf64a52932e7258528d0132bfbfe1befe023c9c5b85ab10457bf",
+    "image_id": "sha256:32ed48e33d29f7b791e5ba063b60cf56e2c976028d52dca7b76f17cfb18e40ac",
+    "classification": "LIVE-VERIFIED"
+  },
+  "cluster_infrastructure": {
+    "cluster_id": "cain-local-test-cluster",
+    "cluster_size_n": 4,
+    "quorum_threshold_q": 3,
+    "byzantine_fault_tolerance_f": 1,
+    "pbft_engine_version": "33.4-production-hardened",
+    "protocol": "PBFT/Castro-Liskov-1999+CAIN-Hardened",
+    "current_view": 0,
+    "current_sequence": 1,
+    "current_commit_index": 1,
+    "state_root": "f97ebffdc034de54a2c65e35b3a6629ec57c68a9f6afd3dd7781464730b7034a",
+    "application_state_hash": "38bf0c6c1793639466f9c5fcde0c94820e8423d4e0b6cee1cfa94f3b0e34f16c",
+    "classification": "LIVE-VERIFIED"
+  },
+  "live_nodes": [
+    {
+      "node_id": "cain-cluster-node-1",
+      "container_id": "e6c26580ed9026871d09e78e25694473b4f5647a20a0d7cd5b6dda01f87b20d6",
+      "container_name": "cain-cluster-node-1",
+      "host_port": 18421,
+      "container_port": 8420,
+      "role": "PRIMARY",
+      "is_primary": true,
+      "status": "healthy",
+      "view": 0,
+      "sequence": 1,
+      "commit_index": 1,
+      "state_root": "f97ebffdc034de54a2c65e35b3a6629ec57c68a9f6afd3dd7781464730b7034a",
+      "application_state_hash": "38bf0c6c1793639466f9c5fcde0c94820e8423d4e0b6cee1cfa94f3b0e34f16c",
+      "public_key_b64": "NbRQiuVJs+FOGZTiEdKDdIP65oE4jQCvfPF7QfKpPIs=",
+      "signature_b64": "Pm+QQOIhyDlO6jwqN5ap3rmqngu9HRVeJ29atXclWOysUfSvL5w85enkFdqNJN2jy3X6/MV37tQ8zwMHKfxuAQ==",
+      "signature_valid": true,
+      "classification": "PROVEN"
+    },
+    {
+      "node_id": "cain-cluster-node-2",
+      "container_id": "68284a22e7203431a3a401c689da358f65df6e2e8385205c97ed61c5c265dcaa",
+      "container_name": "cain-cluster-node-2",
+      "host_port": 18422,
+      "container_port": 8420,
+      "role": "REPLICA",
+      "is_primary": false,
+      "status": "healthy",
+      "view": 0,
+      "sequence": 1,
+      "commit_index": 1,
+      "state_root": "f97ebffdc034de54a2c65e35b3a6629ec57c68a9f6afd3dd7781464730b7034a",
+      "application_state_hash": "38bf0c6c1793639466f9c5fcde0c94820e8423d4e0b6cee1cfa94f3b0e34f16c",
+      "public_key_b64": "Mw9re7PusWw3XBJuVZX2/wFynLOS7TsnouVRpD+aRZU=",
+      "signature_b64": "dIEuF/IIZ6cjEI7PcNXaochw9jzSElZasT7MHdrPxg3FG8xder2JsHnjnAuiHoWEW1Egi8CJSy54QBsslaWIDQ==",
+      "signature_valid": true,
+      "classification": "PROVEN"
+    },
+    {
+      "node_id": "cain-cluster-node-3",
+      "container_id": "d3f73f4545238121c4932250bade31e87e0a65dd55d8d850c6043e433b3ceb5c",
+      "container_name": "cain-cluster-node-3",
+      "host_port": 18423,
+      "container_port": 8420,
+      "role": "REPLICA",
+      "is_primary": false,
+      "status": "healthy",
+      "view": 0,
+      "sequence": 1,
+      "commit_index": 1,
+      "state_root": "f97ebffdc034de54a2c65e35b3a6629ec57c68a9f6afd3dd7781464730b7034a",
+      "application_state_hash": "38bf0c6c1793639466f9c5fcde0c94820e8423d4e0b6cee1cfa94f3b0e34f16c",
+      "public_key_b64": "uNhgX+T4DAEOiJFQgMRS2NAnk9ATjqXWuPV4E82uOmY=",
+      "signature_b64": "NRMdyrztRE0ni8iU08Yp4VE+edRlEkfNypxEQJnmWt+ZjowTmSiGvkaoith7YfcyvHX/v4uqZkq4bPJV0d/IDQ==",
+      "signature_valid": true,
+      "classification": "PROVEN"
+    },
+    {
+      "node_id": "cain-cluster-node-4",
+      "container_id": "2bbd9ddc9bda87567dd49d8ad2b5220616f29af500745c6ef35e5c9a3712a57f",
+      "container_name": "cain-cluster-node-4",
+      "host_port": 18424,
+      "container_port": 8420,
+      "role": "REPLICA",
+      "is_primary": false,
+      "status": "healthy",
+      "view": 0,
+      "sequence": 1,
+      "commit_index": 1,
+      "state_root": "f97ebffdc034de54a2c65e35b3a6629ec57c68a9f6afd3dd7781464730b7034a",
+      "application_state_hash": "38bf0c6c1793639466f9c5fcde0c94820e8423d4e0b6cee1cfa94f3b0e34f16c",
+      "public_key_b64": "V0BYj5RD2n+SfK7Pb30EVBKHTwXLUakRqnW7Lg7+nvA=",
+      "signature_b64": "xax+6pHYEwu5wI3BOzjD2hH+/7rXopMzT2UiEb54oWPcYw8fAO07Lw7ZFsLTuXKEGoOzqjtDxnV3+4EIi89SCQ==",
+      "signature_valid": true,
+      "classification": "PROVEN"
+    }
+  ],
+  "constitution": {
+    "canonical_file": "cain_trust_autonomy_constitution_18.json",
+    "version": "18.0.0",
+    "sha256": "c9724602349da4f9b0b699503259feb4e9889ee7e796caf3fea703cc66fc1c0c",
+    "classification": "PROVEN"
+  },
+  "witness_configuration": {
+    "standalone_node_id": "node2",
+    "container_name": "cain-node",
+    "container_id": "8fd15c5da0bb3a397a802c5f8483b35995dc711dc570370e687ae604e28f5cc9",
+    "host_port": 8420,
+    "image": "cain-node:agi-fixed-20260915",
+    "verifier_module": "platform-gateway/cain_witness_verifier.py",
+    "isolation_model": "ZERO_DEPENDENCY_HASH_INSPECTOR",
+    "classification": "LIVE-VERIFIED"
+  },
+  "mcpgate_configuration": {
+    "service": "mcpgate-transparent-proxy",
+    "proxy_version": "2.0.0",
+    "appliance_chart_version": "3.0.0",
+    "canonical_domain": "mcpgate.online",
+    "boundary_policy": "FAIL_CLOSED_NO_TOKEN_NO_EXECUTION",
+    "classification": "LIVE-VERIFIED"
+  },
+  "runtime_engine_identity": {
+    "engine_file": "cain_pbft_engine_33.py",
+    "engine_version": "33.4-production-hardened",
+    "execution_path": "LIVE_CONTAINER_PID_1_UVICORN_CLUSTER_API_ROUTER_TO_PBFT_ENGINE",
+    "classification": "LIVE-VERIFIED"
+  },
+  "configuration_hashes": {
+    "cain_pbft_engine_33.py": "93be122c2211ecbec09af357d3d18fa4b7c29894b8f67a3267ea5dcc334ce34e",
+    "platform-gateway/cain_cluster.py": "8d1ff8a7c7dea0845416f243dd363a4557daa6db6e54fe0c27c66e5cdc37d1f3",
+    "platform-gateway/cluster_api.py": "991da4c079f8abb6b3744f0e9b9333ae44d94dabbec88596d779074c8f450558",
+    "classification": "PROVEN"
+  },
+  "dependency_lock_hashes": {
+    "pyproject.toml": "f750916c56662aae19b32f36297459b565bd7fe76aef0d3e2863a29a210e3b03",
+    "setup.py": "c29ea4093a98a6aa804136ed1a5d878997da84a6dc8569fb4d4e5ede89d924f3",
+    "pip_environment_digest": "64315a2e4e3faa81857e13f6302580c95b5d8ba55cdd3b06b9051511a1d93f63",
+    "classification": "PROVEN"
+  },
+  "known_vs_configured_audit": {
+    "cluster_membership": {
+      "configured": "CAIN_CLUSTER_NODES env defines 4 nodes (ports 18421-18424)",
+      "live_verified": "4/4 distinct container processes running and actively replying over HTTP",
+      "match": true,
+      "classification": "LIVE-VERIFIED"
+    },
+    "byzantine_quorum": {
+      "configured": "Quorum required = 3 (2f+1)",
+      "live_verified": "Quorum of 3 enforced on sequence 1 commit; minority partitions fail closed",
+      "match": true,
+      "classification": "LIVE-VERIFIED"
+    },
+    "state_root_consensus": {
+      "configured": "Expected deterministic sha256 state transitions",
+      "live_verified": "Exact match across 4 nodes: f97ebffdc034de54a2c65e35b3a6629ec57c68a9f6afd3dd7781464730b7034a",
+      "match": true,
+      "classification": "LIVE-VERIFIED"
+    },
+    "cryptographic_signatures": {
+      "configured": "Ed25519 public keys published per node",
+      "live_verified": "4/4 live signatures verified against canonical RFC 8785 JSON digests",
+      "match": true,
+      "classification": "PROVEN"
+    },
+    "hardware_attestation": {
+      "configured": "Confidential computing hardware enclave remote attestation notary API spec exists",
+      "live_verified": "No vTPM / AMD SEV / Intel SGX / Nitro enclave hardware present on current cloud VM",
+      "match": false,
+      "classification": "NOT AVAILABLE"
+    }
+  },
+  "evaluation_metrics": {
+    "baseline_pbft_tests": "10/10 PASS (TEST-VERIFIED)",
+    "chaos_resilience_tests": "7/7 PASS (TEST-VERIFIED)",
+    "adversarial_tests": "18/18 PASS (TEST-VERIFIED)",
+    "total_distributed_tests": "108/108 PASS (TEST-VERIFIED)",
+    "pass_rate": "100.0%",
+    "fail_closed_violations": 0,
+    "unhandled_exceptions": 0
+  }
+}

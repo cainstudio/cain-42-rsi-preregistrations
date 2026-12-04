@@ -1,0 +1,51 @@
+{
+ "schema": "cain42.ksr14.preregistration.v1",
+ "study": "KSR-14",
+ "frozen_at": "2026-12-01T22:25:27Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "question": "At fixed operator depth (2 steps), does content mined from successful paths beat random content, the human library, the baseline and a 2x compute control?",
+ "design": {
+  "salts": 4,
+  "dev": 40,
+  "heldout": 200,
+  "depth": 2,
+  "k": 16,
+  "arms": [
+   "BASE",
+   "MINED_SHALLOW",
+   "RANDOM_SHALLOW",
+   "HUMAN_SHALLOW",
+   "COMPUTE"
+  ],
+  "sesoi": 0.05
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "null": "mined-random<0.05",
+   "alt": ">=0.05 both domains"
+  },
+  {
+   "id": "H2",
+   "null": "mined-base<0.05",
+   "alt": ">=0.05 both"
+  },
+  {
+   "id": "H3",
+   "null": "mined-human<0.05",
+   "alt": ">=0.05 both"
+  },
+  {
+   "id": "H4",
+   "null": "mined-compute<0.05",
+   "alt": ">=0.05 both"
+  }
+ ],
+ "failure": "MDE>0.05 => UNDERPOWERED; any gated contrast failing => NOT_SUPPORTED.",
+ "salts": [
+  "c485bea73caa37694c1a5637ec01408a",
+  "9a0fc6d8245a81bcbdaf2b1c22aeb501",
+  "776bb4cd81d676dc7c40e6a534f1b3d8",
+  "46030333ec3597a8a6547e5b394978bb"
+ ]
+}

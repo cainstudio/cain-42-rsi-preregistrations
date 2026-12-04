@@ -1,0 +1,67 @@
+{
+ "arms": {
+  "A_FROZEN": "the declared default policy",
+  "B_RANDOM_GROWTH": "same growth count, repairs chosen at random",
+  "C_FIXED_MATCHED": "the declared library only, with the same total campaign count",
+  "D_G0": "best of the declared library",
+  "E_G1": "one growth cycle (the Level E candidate)",
+  "F_G2": "two growth cycles (compounding)",
+  "ORACLE": "best of every policy ever constructed (upper bound)"
+ },
+ "design": {
+  "N_CAND": 40,
+  "R_TRUE": 3,
+  "admission_margin": 0.02,
+  "alpha": 0.05,
+  "base_library": 12,
+  "budget": 2400,
+  "n_dev": 24,
+  "n_pilot": 160,
+  "n_verify": 24,
+  "regimes": [
+   "plain",
+   "shock",
+   "hetero"
+  ],
+  "repairs": [
+   "pair_on",
+   "pair_auto",
+   "cv_auto",
+   "realloc",
+   "thresh_low",
+   "thresh_high"
+  ],
+  "seed_rule": "n_sealed = ceil((2.802*sd_pilot/SESOI)^2), capped at 2000",
+  "sesoi": 0.1
+ },
+ "engine_files": [
+  "cain/grow/domain.py",
+  "cain/grow/engine.py",
+  "cain/grow/policies.py",
+  "cain/grow/run.py"
+ ],
+ "engine_sha256": {
+  "cain/grow/domain.py": "1a1e672be0b9672bed37a93f9aaebb15fe7ebd1d19d567487da707a1fc6e9003",
+  "cain/grow/engine.py": "c505703c144d8c47670d12bec96bd3f35e5f224c6e3e4647a72d5115095f47cf",
+  "cain/grow/policies.py": "b06667301004f8d5875f5f9f6bd852e87ae754d2b730fa379ddc02eea779546c",
+  "cain/grow/run.py": "737d3f55f5cc3efe2c871a5717585b1539ce18d3f08c5de7957a51df70a45958"
+ },
+ "gate": "The owner explicitly approved the recursive-discovery (Level E) axis in the 2026-12-01 mission, which clears the master-prompt hard gate under option (d). This is still a CONSTRUCTED microcosm and is labelled as such; it is not real-world transfer and not evidence of general intelligence.",
+ "hypotheses": {
+  "H1_E_gt_frozen": "E_G1 > A_FROZEN by >= SESOI",
+  "H2_E_gt_matched": "E_G1 > C_FIXED_MATCHED by >= SESOI (equal total campaign count)",
+  "H3_E_gt_random_growth": "E_G1 > B_RANDOM_GROWTH by >= SESOI",
+  "H4_compounding": "F_G2 - E_G1 >= SESOI"
+ },
+ "outcome_rule": {
+  "CONFIRMATORY": "H1&H2&H3 supported (mean>=SESOI, Holm p<.05) and both salts positive",
+  "INFORMATIVE_NULL": "MDE80 <= SESOI at the planned n and the effect is not supported",
+  "PARTIAL": "H1 supported only",
+  "UNDERPOWERED": "MDE80 > SESOI at the planned n"
+ },
+ "prereg_sha256": "fbe3e76b4a6cb33bbdc469c6fa5f1c411bb0b20dc42b998626fde4e9e366bdbf",
+ "question": "Does a research process that measures its own failure regime, constructs candidate repairs from a declared grammar, verifies them on an unseen split and admits only survivors produce (a) a better process than a fixed library at equal compute, (b) more than a random construction of the same size, and (c) a second cycle that compounds?",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study": "GROW-1",
+ "title": "Constructive growth of the research process: does a process that grows its own mechanism library compound?"
+}

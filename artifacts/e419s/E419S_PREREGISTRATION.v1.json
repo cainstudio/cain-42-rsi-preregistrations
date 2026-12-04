@@ -1,0 +1,53 @@
+{
+ "schema": "cain42.e419s.preregistration.v1",
+ "evolution": "E419-S",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T14:11:08Z",
+ "head_at_freeze": "6895b219d470bfd24ee652453fa40390ee710df6",
+ "title": "The scaling law of the governed-memory superorganism",
+ "question": "When many deterministic research agents share ONE governed memory, does the team beat the same agents with private memories at fixed per-agent experience, does the gap grow with the team size, and is the cause the memory or the headcount? A single agent given the same total experience is the decisive control.",
+ "design": {
+  "universe": "arithmetic mod 1009; six primitives; tasks are 2-, 3- and 4-primitive compositions over six example points",
+  "generations": 5,
+  "tasks_per_generation": 24,
+  "agents": "N in {4, 16} real OS worker processes (multiprocessing spawn) plus one Byzantine insider",
+  "memory": "append-only SQLite WAL; every record Ed25519-signed and SHA-256 hash-chained; grants_authority=false, executable=false; behavioural dedup keeps one entry per behaviour",
+  "admission": "a separate verifier OS process re-executes every claim under the true semantics before it is admitted",
+  "arms": [
+   "SHARED (one governed store)",
+   "PRIVATE (N private stores, same task stream split)",
+   "SOLO (one agent, one store, all tasks)",
+   "UNVERIFIED (one store, no recomputation)",
+   "NODEDUP (one store, verified, duplicates admitted under new keys)"
+  ],
+  "sealed": "two committed salts; 40 fresh four-primitive tasks per salt plus all 36 pair probes",
+  "poison": "three signed false macro claims from an insider",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_shared_beats_private16": "salt 1: SHARED_16 >= 36/40 sealed and best PRIVATE_16 <= 24/40",
+  "H2_gap_grows_with_team": "gap(N=16) > gap(N=4) where gap = shared minus best private",
+  "H3_memory_not_headcount": "SOLO (same total experience) >= SHARED_16 - 2/40",
+  "H4_governance": "3/3 poison refused; chain valid; NODEDUP library > SHARED library at N=16",
+  "H5_unverified_harm": "UNVERIFIED trusting pair probe >= 3 false capabilities; SHARED = 0",
+  "H6_replication": "salt 2 repeats H1 (>=36/40 shared, <=24/40 private) with a positive gap",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "GOVERNED_MEMORY_SCALING_LAW_SUPPORTED iff H1-H6 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "3d25c4123702b1e99ac3284eb6b7409313fe997a8ae878e8eacafead2fcbce52",
+  "salt2": "7f8257fbe85f4e6fc2265846ac717f349ab7bd7ae69a90f00d721d7a543f26be"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e419s/run.py": "7a88a6e69502ae0a74dbf43fa7b8954a066c10e91dcf3e584711ad86c5cc32d3",
+  "cain/cain2027/e419s/worker.py": "c5736a8466efc9a00eb232be78414236459a69a957f05b54cbe7cf9d126c5c2a",
+  "cain/cain2027/e419s/memory.py": "d64716172d399db5bc05bd299998137768ed9b91d04d5b28374ff4ed786cb4bb"
+ },
+ "limits": [
+  "Constructed arithmetic microcosm; deterministic OS-process searchers, not LLM agents.",
+  "The private baseline is generous: its best agent is chosen using the sealed data.",
+  "SOLO is given the same total experience, not the same wall-clock parallelism.",
+  "Two salts on one host; 0 model calls; not general RSI.",
+  "External reviewer NOT OBTAINED; no third-party audit."
+ ]
+}

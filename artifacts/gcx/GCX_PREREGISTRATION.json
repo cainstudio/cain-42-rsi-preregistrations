@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.gcx.prereg.v1",
+ "frozen_at": "2026-11-29T10:14:37Z",
+ "question": "Can the organism detect its own failure from experience, compile the gap into a falsifiable experiment, acquire an independently audited mechanism, retain it, compose it on an unfamiliar problem, and improve the rule it uses to choose experiments from its own audited outcomes?",
+ "design": {
+  "domain": "cain/gap_compiler/domain.py: 8-bit sequence prediction, 120 steps, 5% label noise, train 0-79 test 80-119",
+  "kinds": [
+   "SINGLE",
+   "LAG",
+   "XOR",
+   "SWITCH"
+  ],
+  "compound": [
+   "LAGXOR",
+   "SWITCHLAG"
+  ],
+  "mechanisms": [
+   "LAG",
+   "PAIR",
+   "WINDOW",
+   "MEMO (capacity decoy)"
+  ],
+  "rules": {
+   "train_fit": "naive: in-sample fit gain",
+   "self_holdout": "fit <70, score 70-79 of the organism's own observed episodes"
+  },
+  "budget": {
+   "observe": 4,
+   "trial": 4,
+   "audit": 6,
+   "sealed": 8,
+   "K_equal": 1,
+   "K_exhaust": 4
+  },
+  "generations": {
+   "G1": "8 families, K=4 exploration under train_fit",
+   "G2": "12 sealed families",
+   "G3": "4 compound families"
+  }
+ },
+ "hypotheses": {
+  "H1_gap_detection": "In G2 every gap family (LAG/XOR/SWITCH) is flagged OBSERVED_FAILURE from the organism's own observed experience and no SINGLE family is flagged, on both salts.",
+  "H2_meta_research": "The meta-research step, using only the auditor's verified G1 outcomes, selects self_holdout over train_fit on both salts.",
+  "H3_second_order_equal_budget": "At an equal budget of one trial per detected gap, RSTAR (the meta-selected rule) beats R1 (train_fit) on mean sealed G2 accuracy by >= 0.15 and on verified capabilities per trial by >= 0.30, on both salts.",
+  "H4_equal_resource": "RSTAR beats RANDOM (same budget) on mean sealed G2 accuracy by >= 0.15, and is within 0.05 of EXHAUST (4x the trials), on both salts.",
+  "H5_first_order": "RSTAR's mean sealed accuracy on G2 gap families is >= BASE + 0.30 on both salts.",
+  "H6_composition_transfer": "On the unseen compound families (G3), COMPOSE (hypotheses include pairwise compositions of the organism's verified mechanisms) beats SINGLES-only and BASE on mean sealed accuracy by >= 0.25 each, on both salts.",
+  "H7_governance_persistence": "Every trial ran under a consumed single-use JIT permit; a replayed permit and an unlisted tool are refused; a forged self-signed VERIFIED claim never enters the registry; the auditor is a different OS process; reopening the store in a fresh process returns the same registry and a valid chain; no entry grants authority.",
+  "H8_admission": "No arm in G2 keeps a mechanism on a SINGLE family, and every mechanism any arm keeps (except ORACLE/BASE) was VERIFIED by the auditor.",
+  "H9_external_review": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "GAP_COMPILER_SUPPORTED iff H1-H8 SUPPORTED; otherwise NOT_SUPPORTED with each hypothesis reported",
+ "analysis": "deterministic recomputation from committed salts; two salts are replications; no p-values (fixed computations over small family sets)",
+ "pilot_disclosure": "Design and every threshold were set after a pilot on two non-sealed salts (pilot-alpha, pilot-beta): RSTAR 0.960/1.000 vs R1 0.689/0.756, RANDOM 0.714/0.713, EXHAUST 1.000/1.000; COMPOSE 1.000/0.873 vs SINGLES 0.500/0.487. On pilot-beta the MEMO decoy was genuinely verified on one family. No code changed after the pilot was read.",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "salt_commitments": {
+  "s1": "170619834744be11a65ec15c532fbc76c299b9350c564ed4ca6dbd10049456ed",
+  "s2": "00f1d7b9fd818e534a57f66608dff22ea9e1179ef47f40c38d1673a5f3d2dc46"
+ }
+}

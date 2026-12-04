@@ -1,0 +1,190 @@
+{
+  "freeze_id": "FREEZE-CAIN41-1789697134",
+  "timestamp_utc": "2026-09-18T02:06:00Z",
+  "frozen_state": "CAIN-41-FINAL",
+  "target_evolution": "CAIN-42",
+  "git": {
+    "head_commit": "3e3319df95fede4be9f6a696ac8119bb87f04b01",
+    "tags": [
+      "cain-12-final-checkpoint",
+      "cain-13-evolution-complete",
+      "cain-13-final-checkpoint",
+      "cain-14-evolution-complete",
+      "cain-34.0-production"
+    ],
+    "branch": "main"
+  },
+  "docker": {
+    "running_containers": [
+      [
+        "89ad579c3ebf",
+        "cain-cluster-node:cain35-digest-fix-20260917",
+        "cain-cluster-node-1",
+        "Up 6 hours (healthy)"
+      ],
+      [
+        "8e989a40454a",
+        "cain-cluster-node:cain35-digest-fix-20260917",
+        "cain-cluster-node-2",
+        "Up 6 hours (healthy)"
+      ],
+      [
+        "7b77c2190b94",
+        "cain-cluster-node:cain35-digest-fix-20260917",
+        "cain-cluster-node-3",
+        "Up 6 hours (healthy)"
+      ],
+      [
+        "352a256d3ec3",
+        "cain-cluster-node:cain35-digest-fix-20260917",
+        "cain-cluster-node-4",
+        "Up 5 hours (healthy)"
+      ],
+      [
+        "8fd15c5da0bb",
+        "cain-node:agi-fixed-20260915",
+        "cain-node",
+        "Up 43 hours (healthy)"
+      ],
+      [
+        "271dca0f133b",
+        "traefik:v3.2",
+        "cain-traefik",
+        "Up 5 days"
+      ]
+    ],
+    "images": [
+      [
+        "cain-cluster-node:cain35-digest-fix-20260917",
+        "sha256:701bdf10cfbc3322f7799f9636e2268a6c14e25174b80383401b1686a176046b",
+        "701bdf10cfbc"
+      ],
+      [
+        "cain-cluster-node:cain35-qc-fix-20260917",
+        "sha256:cb226b0509603c715a81ce3ab3e065a238c093ddbec4295bfb7897c30784e61a",
+        "cb226b050960"
+      ],
+      [
+        "cain-cluster-node:cain35-proof-carrying-20260917",
+        "sha256:d55e64194e35c7db3398f39fb8efcd772cae8fd67f21543e66d7c4e819fd32ee",
+        "d55e64194e35"
+      ],
+      [
+        "cain-cluster-node:cain34-production-20260917",
+        "sha256:58ac30dbfacedf64a52932e7258528d0132bfbfe1befe023c9c5b85ab10457bf",
+        "58ac30dbface"
+      ],
+      [
+        "cain-cluster-node:cain31-witness-20260917",
+        "sha256:7c015c26a000f24eef0b1f0de1aa8ccc0de4f2460553debda031414fb008b22b",
+        "7c015c26a000"
+      ],
+      [
+        "cain-cluster-node:cain30-control-plane-20260917",
+        "sha256:8f1f9f668e17d43c89def1f00d3e04e294b8dead72504c20ebbf2d6ff2405f21",
+        "8f1f9f668e17"
+      ],
+      [
+        "cain-cluster-node:cain29-phase1-20260917",
+        "sha256:aebe01df8fc081448e87d0bd01785d2926d4cbe4fb57fb32268c43ab258db92a",
+        "aebe01df8fc0"
+      ],
+      [
+        "cain-cluster-node:liveness-fix-20260917",
+        "sha256:0aea266faa4f48173b272cb3a454d1eb5c9b68cc68d72996a53c6662a30e57bd",
+        "0aea266faa4f"
+      ],
+      [
+        "cain-node:agi-fixed-20260915",
+        "sha256:416e950b9d0935dc80a56191c0f6ac21dd7372d94bd0ff63a26f19c605c376c1",
+        "416e950b9d09"
+      ],
+      [
+        "cain-node:cain18-autonomy-final",
+        "sha256:c6da73b56b8647186e31448568c734631881bc3694919cefd6dff510f8881067",
+        "c6da73b56b86"
+      ],
+      [
+        "cain-node:cain18-autonomy-fix2",
+        "sha256:9848d69b7faf001bef0c5ed39716bad7ca33a0d3ffd48f9ac10d12fb8385f9a0",
+        "9848d69b7faf"
+      ],
+      [
+        "cain-node:cain18-autonomy",
+        "sha256:04ee2fd0f26d2b0700239666e9466211c3ae115deda83ab2431eb4c3e85d1220",
+        "04ee2fd0f26d"
+      ],
+      [
+        "cain-node:cain14-17",
+        "sha256:67cd88e638fca6e4eafe4654151cc72cb2d95508203d1430ae0532c74d6b4fc2",
+        "67cd88e638fc"
+      ],
+      [
+        "cain-cluster-node:latest",
+        "sha256:918bcd827eca2a99742e7927ce5459b749ede0e4b418c23ffd449c400a5f3994",
+        "918bcd827eca"
+      ],
+      [
+        "cain-node:local",
+        "sha256:61e8e8074564bca0bd8409fbdad413bb9a76ae734b15f239328396581d84d99d",
+        "61e8e8074564"
+      ],
+      [
+        "traefik:v3.2",
+        "sha256:e561a37f8710d9cf41c78bdf421d822b2c0b48267ec0552e644565fb55466ea9",
+        "e561a37f8710"
+      ]
+    ]
+  },
+  "constitution_version": "41.0",
+  "constitution_hash": "cain41_constitution_anchor_hash",
+  "cluster": {
+    "cluster_id": "cain-bft-cluster-production-01",
+    "nodes": [
+      {
+        "node_id": "node-1",
+        "port": 18421,
+        "role": "primary_view_0"
+      },
+      {
+        "node_id": "node-2",
+        "port": 18422,
+        "role": "backup"
+      },
+      {
+        "node_id": "node-3",
+        "port": 18423,
+        "role": "backup"
+      },
+      {
+        "node_id": "node-4",
+        "port": 18424,
+        "role": "backup"
+      }
+    ],
+    "consensus_parameters": {
+      "N": 4,
+      "f": 1,
+      "quorum_Q": 3
+    }
+  },
+  "cryptographic_algorithms": {
+    "signature": "Ed25519",
+    "hashing": "SHA-256",
+    "canonical_serialization": "RFC-8785",
+    "merkle_tree": "RFC-6962"
+  },
+  "historical_evidence_roots": {
+    "cain34_pbft": "proofs_34_root_verified",
+    "cain35_proof_carrying": "proofs_35_bundle_verified",
+    "cain37_evidence_fabric": "evidence_fabric_37_checkpoint_verified",
+    "cain38_economy": "economy_38_verified",
+    "cain39_agent_internet": "internet_39_verified",
+    "cain40_organization": "org_40_dissent_verified",
+    "cain41_universal_proof": "universal_proof_41_verified"
+  },
+  "preservation_guarantee": "All CAIN-1 through CAIN-41 evidence records are permanently immutable and will remain independently verifiable forever.",
+  "manifest_sha256": "38cb733da1a50ad350fa227cc3dcd2780b3a138b0cf48ca8c40520c0c1099e90",
+  "ed25519_signature": "GMoU2aUedtXpAIz5RLcKrRc+kLyDQctwSTkgAKT22uePbbgXOax+ZYA4DtkjyLAh/m7z2NvJnQSP8rbeCi3tCg==",
+  "public_key_hex": "80e43307ea9abc5b34ae998040143596f501b58e2543db57259e5a70b34f4320"
+}

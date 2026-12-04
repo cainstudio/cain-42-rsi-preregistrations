@@ -1,0 +1,9 @@
+{
+ "files": {
+  "cain/rsi_ascent/run.py": "5511a11fb812f863a6f675bbf74e1f4f3d816e12565a646db844c88a7a4c7f34"
+ },
+ "frozen_at": "2026-11-30T23:15:16Z",
+ "prereg_sha256": "6348e03beb817f7b5ead90d7f474ea359465e66151c62de0c88b35cd12fa6f91",
+ "schema": "cain42.rsi_ascent.engine_freeze.v1",
+ "study": "RSI-ASCENT"
+}

@@ -1,0 +1,14 @@
+{
+ "prereg_sha256": "9981492ef492c563b72c35b5bfdc8cf418bd4ea937c47cc24d0de997c41ef48c",
+ "frozen_at": "2026-12-01T20:58:17Z",
+ "status": "FROZEN_NOT_RUN",
+ "salts_commitment": "22f0c2262bc79b9a91b5f98be89e28e72c238eb76b8688c5091c5741b64a24ae",
+ "engine_sha256": {
+  "cain/ksr7/engine.py": "dac55f78c3278e38f601a4e185edcccc10c257012991ffe934c96230424956ea",
+  "cain/ksr7/run.py": "97c00d3c6721ca72c7ccb16df5eb55c84b144761d7c77b7fc5dcc380f82ba5de",
+  "cain/ksr9/run.py": "b786b75aed8dec9ff1a9e4a74ee9ff943e76ac2f7edb397e9192347101a79112",
+  "cain/ksr9/analyze.py": "6f0fa51248f8aeda7bd4a5b09fdaefd72ce1571e2a75fd286283663792deaaa6"
+ },
+ "stage0_committed": true,
+ "campaign_blocked": false
+}

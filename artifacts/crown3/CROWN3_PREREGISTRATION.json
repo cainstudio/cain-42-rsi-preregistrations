@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.crown3.prereg.v1",
+ "study": "CROWN-3",
+ "frozen_at": "2026-11-30T08:06:13Z",
+ "question": "CROWN-2 found a Claude Opus 5.5 proposer beats random mutation, but its lead is largest at generation 1 and decays. Is the advantage prior knowledge (the domain description in its prompt) or experience (the lineage history), and does experience make the proposer better over generations (second order)?",
+ "motivation": "DOMINION red-team audit of CROWN-2 (artifacts/dominion/REDTEAM_AUDIT.json): lead +0.275 at gen 1 -> +0.059 at gen 6; gen-1 lead precedes any history.",
+ "design": {
+  "domain": "CROWN-2 domain, evaluator and selection rule, imported read-only from cain/crown_lab (hashes pinned)",
+  "generations": 6,
+  "lineages": 8,
+  "salts": 2,
+  "lineages_per_salt": 4,
+  "children_per_generation": 12,
+  "dev_runs_per_generation_per_arm": 72,
+  "arms": {
+   "A": "random mutation",
+   "M": "Claude, CROWN-2 prompt verbatim + lineage dev history (replication)",
+   "B": "Claude, blind prompt with every statement about the objective's structure removed + lineage dev history",
+   "N": "Claude, CROWN-2 prompt, no history",
+   "D": "frozen base genome"
+  },
+  "model": "claude-opus-5-5, effort low, structured output, server-side fallback default"
+ },
+ "hypotheses": {
+  "H1_prior_knowledge": "mean over gens 1-6 of sealed(M)-sealed(B), paired over 8 lineages, 95% t-CI lower > 0 and positive on each salt",
+  "H2_experience": "mean gens 3-6 sealed(M)-sealed(N), CI lower > 0",
+  "H3_second_order": "OLS slope over gens 1-6 of sealed(M)-sealed(N), CI lower > 0 (history makes the proposer increasingly better)",
+  "H4_replication": "mean gens 3-6 sealed(M)-sealed(A), CI lower > 0 and positive on each salt (replicates CROWN-2 H1 on fresh salts)",
+  "H5_blind": "mean gens 3-6 sealed(B)-sealed(A), CI lower > 0",
+  "H6_validity": ">=90% of child slots filled by valid Claude proposals in every Claude arm"
+ },
+ "verdict_rule": "named from (H1,H2,H3) as coded in cain/crown3/lab.py analyze(); anything else INCONCLUSIVE",
+ "statistics": "two-sided 95% t-interval on paired lineage means, df=7 (t=2.3646); no multiplicity correction; all six reported",
+ "power_disclosure": "8 lineages, not 12, because the remaining shared API budget (~$4.6 of $8) cannot pay for 12 x 3 Claude arms (~$5). Small effects (< ~0.05) may be missed; a null on H2/H3 is underpowered, not proof of absence.",
+ "pilot_disclosure": "no pilot was run for CROWN-3; the domain, evaluator and M prompt are CROWN-2's.",
+ "budget": {
+  "study_cap_usd": 3.0,
+  "combined_working_cap_usd": 8.0,
+  "estimate_usd": "about 2.9 (M and B ~$0.023/call, N ~$0.015/call, 48 calls each)",
+  "guard": "worst-case reservation per call; refuses if study cap or combined host budget would be exceeded; kill files honoured"
+ },
+ "protections": "Claude never sees sealed tasks or scores; selection by dev only; the lab scores sealed tasks; key read server-side, never written to evidence",
+ "salt_commitments": [
+  "18e865c9f56efab7fda69b4e39fb8a1650b7872a875c34c5936fd3b1d19426e7",
+  "031a0532ae849320456b435a666d8120c543fa95a9e2078440688cf2b052058c"
+ ],
+ "code_sha256": {
+  "cain/crown_lab/domain.py": "ee987449ca579b37813a12e64364f0f3f4c8565266f4e284e0f6b2b4b668b61b",
+  "cain/crown_lab/lab.py": "92dcadf7930ad6553d630e37eda6ab22a391b7bb99276e5b5c031c4a4b9fa075",
+  "cain/crown3/lab.py": "a1f49f3af37a097709c976636c8d305adbfac7afa3bdd556198a62d1d7ba3569",
+  "cain/crown3/proposer.py": "bcc4cdfc4b9169564c79111107950aca8bdbc16d1b8d697da9f1446f13480c87",
+  "scripts/dominion/combined_api_budget.py": "141fa0eaec41675eacb376c692be1ccfe6526a924b866fab5cfa736369464cbb"
+ },
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

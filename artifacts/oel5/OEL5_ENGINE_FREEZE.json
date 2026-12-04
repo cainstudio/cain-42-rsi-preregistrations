@@ -1,0 +1,9 @@
+{
+ "engine_sha256": {
+  "cain/oel4/lib4.py": "e53b8b9eecc021a3960910f5a2f9d847132bfd37fda060dc76b8cdf4a5730649",
+  "cain/oel4/run4.py": "8036c9e2041a29d76518f42afda5db63f27c088ccbbfba1413c84aefecf43604",
+  "cain/oel4/worker4.py": "c9a0ad4c8a1de865a6d0f2d4128013d70019c18f2267ea2bc6657ab93f4bb850"
+ },
+ "prereg_sha256": "20b163bc646a42b094fe3acb0c128dd960ed089795a9a7dc0dcb16a343a0c772",
+ "salt_commitment": "9317d9d36aadb49d52298f30d856cb5ef1467abfe1e3494fbf6f275496ce734e"
+}

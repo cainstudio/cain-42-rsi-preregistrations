@@ -1,0 +1,26 @@
+{
+ "schema": "cain42.ksr8p.preregistration.v1",
+ "class": "EXPLORATORY_PILOT_UNDERPOWERED_NOT_EVIDENCE",
+ "study": "KSR-8P",
+ "frozen_at": "2026-12-01T20:23:26Z",
+ "salt_commitment": "e6ca58e0a20d402466ee560ff9f00a261018b070c4cd7e59b8a755e03f186218",
+ "change": "Q now ranks which candidates receive the dev evaluation (choose_q), giving it a causal path to selection.",
+ "question": "Does a wired priority program change the selected candidate and beat the KSR-7 incumbent on sealed INT tasks?",
+ "design": {
+  "proposals": 16,
+  "random": 16,
+  "M": 60,
+  "dev": 20,
+  "verify": 20,
+  "sealed": 200,
+  "model": "claude-haiku-4-5-20251001"
+ },
+ "hypotheses": {
+  "H1_changes_argmax": "at least one of 33 changes the selected candidate",
+  "H2_admitted_beats_incumbent": "an admitted arm beats the incumbent by >=0.05 sealed",
+  "H3_beats_random": "best live proposal > best random"
+ },
+ "sesoi": 0.05,
+ "power": "UNDERPOWERED: one salt, descriptive",
+ "cap_usd": 0.05
+}

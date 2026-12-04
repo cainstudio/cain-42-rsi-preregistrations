@@ -1,0 +1,7 @@
+{
+ "schema": "cain42.e375p.freeze.v1",
+ "evolution": "E375-P",
+ "frozen_at": "2026-11-26T17:03:11Z",
+ "git_head_at_freeze": "dc1b778552f3797909d0c6383b99033da1ebe474",
+ "preregistration_sha256": "40f822816fe7181e8e159c661b76da9acdef8ffb09d36f825b4fa34402165836"
+}

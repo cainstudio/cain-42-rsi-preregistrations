@@ -1,0 +1,16 @@
+{
+ "schema": "cain42.acx.freeze.v1",
+ "frozen_at": "2026-11-29T01:35:11Z",
+ "salt_commitments": {
+  "primary": "548a17d75750c76c99716c96e327d1b11e611c4008bea447a992e80d26f11f8a",
+  "replication": "bf2546e5f01ee6180eb613d87dd3515093cf65ba79a0de8d5a2d56e7ad882043"
+ },
+ "code_sha256": {
+  "cain/acx/__init__.py": "5e3cf112214fc2c782842896fa159a1b938b0cd6a99af5ec67180695578b24f1",
+  "cain/acx/normalizer.py": "b7b24a376267067d7a4c6229c4cf5f04fbeb4e9ae45d48693883fca978cc4686",
+  "cain/acx/dataset.py": "9370f606081950bbd154f876f80956021dc517b7b09575f10e0174e9683719d5",
+  "cain/acx/capabilities.py": "d97b1e646354632d958794f7e41867bd203e0734fba52190890e2860366f99d2",
+  "cain/acx/run.py": "0a0653584c68d5935129e80d705dd80793712364f995625f2072faf2b52798e6"
+ },
+ "preregistration_sha256": "848aef35b891ded33a3c17fbc80b07255e07d3f6cdc95740fba1e84141984d34"
+}

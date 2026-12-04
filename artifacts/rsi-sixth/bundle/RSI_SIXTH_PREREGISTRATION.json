@@ -1,0 +1,60 @@
+{
+ "created_at": "2026-11-30T23:41:13Z",
+ "decidability": {
+  "n_per_rung": 20,
+  "rule": "exact counts; one failed task or one false admission fails the arm gate",
+  "unit": "one task at a rung"
+ },
+ "design": {
+  "arms": [
+   "FIXED",
+   "SELF_REWRITE",
+   "OPEN_STREAM",
+   "EXCHANGE_RANDOM",
+   "EXCHANGE_GOAL",
+   "UNVERIFIED",
+   "ORACLE"
+  ],
+  "base_families": [
+   1,
+   2,
+   3
+  ],
+  "families": 6,
+  "packages": {
+   "B": 4,
+   "C": 5,
+   "D": 6,
+   "E": "decoy 4",
+   "F": "decoy 5",
+   "G": "decoy 6"
+  },
+  "tasks_per_rung": 20,
+  "tools_per_family": 8
+ },
+ "disclosure": {
+  "external_review": "NOT_OBTAINED",
+  "no_model_calls": true,
+  "pilot": "unsealed pilot confirmed exact counts; sealed run uses fresh salts",
+  "scope": "constructive coverage microcosm; tools are exact labels; not a production mech_* operator"
+ },
+ "engine_files": {
+  "cain/rsi_sixth/run.py": "a7b5622e7859e2dd3676171f23f13b5e4f6f3eb8d79cfd923b3d9817d31d5ebd"
+ },
+ "hypotheses": {
+  "H1": "base 20/20 at rung 3 and 0/20 at rungs 4-6 on both salts",
+  "H2": "1,000 same-alphabet rewrites stay 0/20 at rungs 4-6",
+  "H3": "non-saturating stream without new tools stays 0/20",
+  "H4": "goal-directed verified exchange solves 20/20 at rungs 4,5,6 in 3 packages with 0 false admissions",
+  "H5": "goal uses fewer packages than random mean",
+  "H6": "unverified exchange admits poison; verified admits none",
+  "H7": "H1-H6 hold on both salts"
+ },
+ "prereg_sha256": "1e83d9acf978a36a7e9167c35d9e196e6d5ebb959802f0cccbcae533fdb8f96a",
+ "question": "Can verified representation expansion reach the sixth rung after the base alphabet saturates at rung 3?",
+ "salt_commitment": "b8e990a5dcd49bdc0edbd0f63a3808965343922e9d4058193a33c705e8100793",
+ "schema": "cain42.rsi_sixth.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RSI-SIXTH",
+ "title": "Representation expansion reaches the sixth rung"
+}

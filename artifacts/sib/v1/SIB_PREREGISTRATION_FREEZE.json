@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.sib.freeze.v1",
+ "frozen_at": "2026-11-28T19:30:17Z",
+ "head": "a5b326208a1fb2b149b1955930d8f8199174a47a",
+ "engine_sha256": {
+  "cain/provenance_vote/domain.py": "3395beb7302d0924df86be6f6f7da997f6e9fd20ba86c92e3b5e315ca12a6ac1",
+  "cain/provenance_vote/memory.py": "d92b4ae30443f0a765bb27efe47b18c610a4e1038fd2664e1690490e07acbbaf",
+  "cain/provenance_vote/policies.py": "a0fdf9b66937c1e0644ed92a83788cbea9514c4309f4ad2d5de27c5a2f1771e9",
+  "cain/provenance_vote/run.py": "7e85e53a2a3b15cc6ec072fd698f5132aca061bddf4cf2d65c828c1aed9da81c",
+  "cain/provenance_vote/verify_sib_offline.py": "4054f78d4227271c85e665f0131b446ade7ac2d06d9f89d5200776eeb4183200"
+ },
+ "salts_commitment": {
+  "salt1": "e4dc93b872c43e229b56bb53b8565e9e3140d7a6e74de9549e4e6a014b9c7731",
+  "salt2": "991a03be8b3a6c5a016589a6e61b977e008f5db47d516e77e89188b91bf2c714"
+ },
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

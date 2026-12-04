@@ -1,0 +1,32 @@
+{
+ "schema": "cain42.ksr33.freeze.v1",
+ "study": "KSR-33",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "frozen_at": "2026-12-03T13:26:06Z",
+ "salts_committed_sha256": {
+  "12c7b3269b58550944415a048b7e5faa": "19ab8cdb7698b73e05f9a448671e80bdf61e7578a5e78adf89e16144af386ad5",
+  "0c9c355f633e3684d4c17db60450627c": "aa0d8b0ae5ba1369644e64f7950570371a33925405aa2ab50de40b9ed21ada11",
+  "3f252cefd7bc40397b14beee2e49f283": "b30ba03b7ebd5a2bdcf3c28301465d62d108502ea9145f5a5a81a7fd1e5e91ff"
+ },
+ "scale": "smoke",
+ "engine_sha256": {
+  "substrate.py": "d47fd20feb6ce8e881d6c76f2d0854641b0d84df26900978245ca310ebd8ecb7",
+  "eval_server.py": "4debc1cb82f6eab20cd3c4b76d47451d80863c03b015a88b214341b9da48bbeb",
+  "runtime.py": "f50f19c931ae918484d89573dc82669ae0af377dbbd8baeda1c337e12aca3ded",
+  "improvers.py": "f1cae3312f13585e56a6772be138ea4955e408d5779c3158d99b90ce3964ea9a",
+  "devscore.py": "5f1c9518eceed04d2f225cf1280627ab24c35928b54b1fac5d9d75a6a1d54775",
+  "kstats.py": "f11f37aa27d9e9625ae076c45226a4843eb4c84c22730c1fc72b3795ce950092",
+  "campaign.py": "554bc9d07aae5f75992f1b56cd242440c207cab41ed48597a638987816033e05",
+  "memory.py": "97889054c96a0e0483747c204b980bdf4e36e8191e38bf7fbc74ffa292ee8da8",
+  "algorithm_invention.py": "f4c7c6917fc6547db82692b21429cee14c91d355c4d4bd5e06695e16416a8d8d",
+  "search.py": "036c237bb9fb8f8b140382921136fb8e8829239e5aaa8167be589df1ec95f556",
+  "model_proposer.py": "ccdce6ac20266e6a6fd1eb9634a642ae678ca4de2b1f1950ddf2783fc0ca6294"
+ },
+ "planned": {
+  "tour_worlds_per_salt": 2,
+  "comp_worlds_per_salt": 2,
+  "generations": 2,
+  "population": 4
+ }
+}

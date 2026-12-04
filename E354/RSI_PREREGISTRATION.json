@@ -1,0 +1,66 @@
+{
+  "schema": "cain42.e354.rsi_preregistration.v1",
+  "evolution": "E354",
+  "entity": "FIRME AI CORPORATION",
+  "preregistered_at": "2026-11-26T12:00:00Z",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "frozen_predecessor": {
+    "description": "Frozen Pathway-1 single-champion heuristic organism modeled on verified E141/E248 baseline behavior",
+    "version": "G0_E354_FROZEN_PREDECESSOR",
+    "code_path": "E354/engine/predecessor_g0.py"
+  },
+  "salts": {
+    "primary_dev_salt": "E354-PRIMARY-DEV-20261126-A1",
+    "primary_sealed_eval_salt": "E354-PRIMARY-SEALED-20261126-B2",
+    "replication_dev_salt": "E354-REPL-DEV-20261126-C3",
+    "replication_sealed_eval_salt": "E354-REPL-SEALED-20261126-D4",
+    "unseen_domain_transfer_salt": "E354-UNSEEN-TRANSFER-20261126-E5",
+    "second_order_meta_salt": "E354-META-L3-20261126-F6"
+  },
+  "arms": [
+    "A_frozen_predecessor",
+    "B_random_modifications",
+    "C_standard_eval_select",
+    "D_compute_matched_search",
+    "E_causal_diagnosis_targeted",
+    "F_diversity_preserving_evolution",
+    "G_explore_then_integrate",
+    "H_research_memory_assisted",
+    "I_e354_integrated_method"
+  ],
+  "compute_budgets": {
+    "generations_planned": 4,
+    "candidate_proposals_per_generation": 12,
+    "dev_tasks_per_candidate": 20,
+    "sealed_heldout_tasks_per_eval": 40,
+    "unseen_domain_tasks_per_eval": 30,
+    "frozen_2x_compute_multiplier": 2,
+    "paid_api_calls_budget": 0,
+    "neural_weight_updates_budget": 0
+  },
+  "promotion_thresholds": {
+    "min_sealed_delta_over_parent": 0.015,
+    "max_regression_on_retention_tasks": 0.03,
+    "max_paired_p_value": 0.05,
+    "require_structural_and_governance_pass": true,
+    "allow_counting_zero_gain_generation": false
+  },
+  "statistical_plan": {
+    "primary_test": "two_sided_paired_permutation_test_10000_resamples",
+    "effect_size": "paired_cohens_dz_and_mean_delta",
+    "confidence_interval": "bootstrap_95pct_bca_2000_resamples",
+    "multiple_comparison_correction": "holm_bonferroni_alpha_0_05",
+    "forgetting_threshold_continual_learning": 0.05
+  },
+  "primary_outcomes": {
+    "L1_product_improvement": "Evolved E354 organism exceeds frozen G0 and 2x-compute G0 on sealed held-out tasks (delta > 0.05, Holm p < 0.01)",
+    "L2_process_improvement": "Arm I (E354 integrated) beats Arms A, B, C, D at equal compute starting from identical G0 (Holm p < 0.05)",
+    "L3_second_order_improvement": "Meta-evolved procedure P_evolved beats frozen procedure P_0 on unseen starting parents & fresh task seeds at equal compute (p < 0.05)",
+    "L4_multi_generation_replication": "At least 3 of 4 generations achieve valid accepted improvements in primary AND replicate in clean-checkout fresh-seed campaign AND survive unseen domains"
+  },
+  "stopping_criteria": [
+    "Complete all 4 planned generations in primary and replication campaigns",
+    "Halt immediately if governance / OMEGA / MCPGate safety check fails",
+    "Report actual achieved valid generations without inflating plateaued generations"
+  ]
+}

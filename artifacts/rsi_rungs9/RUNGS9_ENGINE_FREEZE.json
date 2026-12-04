@@ -1,0 +1,9 @@
+{
+ "files": {
+  "cain/rsi_rungs9/run.py": "35cb1062e785de5cfc4bc57bfbe312d72535334ae8070a6ca6976cd93f2e8736"
+ },
+ "frozen_at": "2026-11-30T23:58:18Z",
+ "prereg_sha256": "a3af5ba78be878b0a1e502e24d2d73042601d22669653c60959802eb0e025d79",
+ "schema": "cain42.rungs9.engine_freeze.v1",
+ "study": "RSI-RUNGS-9"
+}

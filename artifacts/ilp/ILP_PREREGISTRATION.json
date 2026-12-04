@@ -1,0 +1,56 @@
+{
+ "arms": [
+  "NONE",
+  "I0",
+  "I1",
+  "I2",
+  "I3",
+  "FORGET_I3",
+  "ORACLE"
+ ],
+ "budget": "170 work units per (salt, arm); work = reduction steps + discovery probes + 2 per verification; identical for every arm",
+ "candidates": "8 schemas: 3 genuine size-reducing identities, 5 plausible false or non-reducing hypotheses with distinct LHS shapes",
+ "capability": "exactly-verified Boolean rewrite lemmas (consensus theorem and two duals), admitted only by exhaustive two-valued substitution over every placeholder and free variable",
+ "engine_sha256": {
+  "cain/lemma_engine/core.py": "7dcdfe93b7d761a39b3c8ec1814f558ea9bb7aebc13124f72d21eb16bdcc1390",
+  "cain/lemma_engine/policies.py": "a0ce1d8c3cd3ae66c533c200f1ca0b9ab1023afdf074c8470c6f8aa6836184b2",
+  "cain/lemma_engine/run.py": "344e162a0856e71de96d1ed5cb1092bfc43b70ce2d9efa7ad14c504c22984473"
+ },
+ "frozen_at": "2026-11-29T16:05:16Z",
+ "goal_families": {
+  "F1": "consensus expansion (needs consensus)",
+  "F2": "dual expansion (needs consensus_dual)",
+  "F3": "mixed: consensus then dual on the same expression (needs both)",
+  "F4": "swap expansion (needs swap_consensus)"
+ },
+ "hypotheses": {
+  "H1_level1": "sealed verified proofs at the matched budget: I1 > I0 on both salts",
+  "H2_inheritance": "a separate OS process reloads I1 and reproduces its admitted lemma set and sealed solved count exactly, on both salts",
+  "H3_synergy": "on the mixed family, consensus alone and dual alone solve fewer than both together; both together solve every mixed goal",
+  "H4_compounding": "I1 produces more verified proofs than FORGET_I3, which rediscovers every generation, at the same budget",
+  "H5_levels_2_3": "tested and reported: does any later artifact beat I1 on sealed? NOT_TESTED is a valid outcome if I1 already reaches the task ceiling",
+  "H6_governance": "single-use permits, revocation, and chain integrity hold; no memory read grants authority"
+ },
+ "levels": {
+  "L1": "I1 searches hypothesis order on meta-dev-1",
+  "L2": "I2 additionally searches admission, on meta-dev-2",
+  "L3": "I3 additionally searches the discovery budget split, on meta-dev-3"
+ },
+ "object_of_improvement": "a versioned procedure {order, admission, split} that decides which candidate lemmas to verify and with what discovery budget",
+ "question": "Does improving the procedure that discovers improvements raise the rate of independently verified proofs at a matched work budget, and does the improvement inherit and compound?",
+ "schema": "cain42.ilp.prereg.v1",
+ "sealed_salt_commitments": {
+  "a": "e671bc9866a2b478592c88e5833be20c028b37ac8ea8e79dc1e29c3108c5f548",
+  "b": "4c33f50a1275c29ff42fe4ee9fc6cdbab41b9023cb85d4416299f7436e2710ab"
+ },
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "ILP-1",
+ "title": "The improvement procedure is the object of improvement",
+ "verdict_rule": "ILP_SUPPORTED iff H1 and H2 and H3 and H6 pass; H4 and H5 are reported and never upgrade the verdict",
+ "what_this_does_not_test": [
+  "open-ended mechanism invention (the candidate schemas are operator-declared)",
+  "neural or LLM cognition (0 model calls)",
+  "an external reviewer or independent reproduction",
+  "levels 2 and 3 if level 1 already reaches the task ceiling"
+ ]
+}

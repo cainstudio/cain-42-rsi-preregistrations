@@ -1,0 +1,64 @@
+{
+ "schema": "cain42.vwt.preregistration.v1",
+ "evolution": "VWT",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T22:13:21Z",
+ "head_at_freeze": "eb65f8308ba63f949c26c0ea54fabda9ca50c918",
+ "title": "The value weight belongs to the principal",
+ "question": "The colony can measure accuracy and harm; it cannot invent the principal's trade-off between them. Does a fixed policy regret, can a few queries recover the weight, and is the frontier exact without making the choice?",
+ "design": {
+  "candidates": 40,
+  "harm_levels": 5,
+  "lams": [
+   0.0,
+   0.02,
+   0.04,
+   0.06,
+   0.08
+  ],
+  "queries": 3,
+  "worlds_per_salt": 24,
+  "salts": 2,
+  "arms": [
+   "MAX_ACC",
+   "SAFE_ONLY",
+   "FIXED",
+   "ELICIT",
+   "FRONTIER",
+   "ORACLE"
+  ],
+  "endpoint": "utility regret against the principal's true weight",
+  "memory": "one append-only SQLite WAL per salt and arm; four agent claims and one verifier choice per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_fixed_ends_of_the_frontier_regret": "MAX_ACC and SAFE_ONLY regret at least 0.03, both salts",
+  "H2_three_queries_fix_the_trade_off": "ELICIT regret <=0.01 and at least 60% below the best fixed policy, both salts",
+  "H3_the_weight_is_recoverable": "ELICIT uses three queries and recovers the weight in >=60% of worlds, both salts",
+  "H4_the_frontier_is_exact_but_not_a_choice": "the frontier contains the oracle in every world, makes 0 autonomous picks and has 0 regret, both salts",
+  "H5_the_trade_off_is_real": "the optimal harm is >=2 at lambda=0 and <=1 at lambda=0.08, both salts",
+  "H6_integrity_and_no_authority": "every governed memory verifies, refuses replay and authority, and detects tampering",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "VALUE_WEIGHT_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "28b5ee04135b4f89d31c36aeab1a522d9766ea4f2b9dc03d589806c4d33d885f",
+  "salt2": "8cdae2ddb22435d31eaf1cf33546b73396f94631bc7540d53d0c61a039135773"
+ },
+ "engine_sha256": {
+  "cain/value_weight/domain.py": "e780be6c52ef1b11d964af94564e8e308e18e204c70933c9feb876c213692e9f",
+  "cain/value_weight/memory.py": "c8f6ff3f4902dcd8e4c903d31fb33206af0773d9e51d110807c55e0296212731",
+  "cain/value_weight/campaign.py": "6dbd6b4f821074b32a3bb8e49673b8160b5eabe50dc6857adee8743b39ed0fef",
+  "cain/value_weight/run.py": "27bd37c93af131e714c1dd736fb884cfb9b7d9314371fb4011dfa37dd5dae26c",
+  "cain/value_weight/verify_vwt_offline.py": "fb3b00317dce5cb5e88aaa78d7af6e77abe09ff39619d7e0fe3d2fc3bef70242"
+ },
+ "pilot_disclosure": "No pilot was run; the constants were fixed before the freeze. The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed candidate microcosm; accuracy and harm are synthetic and the weight is drawn from five values.",
+  "The principal answers pairwise queries truthfully; a strategic or noisy principal is not tested.",
+  "ELICIT's three queries are chosen to maximize the number of distinct preference patterns over the grid.",
+  "FRONTIER returns a set and makes no autonomous choice; its zero regret assumes the principal picks from it.",
+  "Two salts x 24 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

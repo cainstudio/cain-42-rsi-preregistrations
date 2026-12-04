@@ -1,0 +1,84 @@
+{
+ "schema": "cain42.e424m.preregistration.v1",
+ "evolution": "E424-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T15:46:14Z",
+ "head_at_freeze": "e17f99cfdc03fdfe4e651e5d8b7d08160377a717",
+ "title": "Harder task, portfolio promotion of tied leaders",
+ "question": "E422-C showed that a better selection signal does not create headroom when the baseline is at ceiling; E423-R showed that the ranking is reliable but the single winner is a sample artefact. Does a harder task with real headroom, plus promotion of a portfolio of tied leaders instead of one winner, produce a measured compounding capability?",
+ "design": {
+  "agents": 4,
+  "generations": 3,
+  "candidates_per_agent_generation": 2,
+  "dev_worlds": 8,
+  "sealed_episodes_per_endpoint": 24,
+  "hard_task": "six Byzantine regimes in which each oracle A/B/C is honest in exactly three: one_a, one_b, one_c, col_ab, col_ac, col_bc. No fixed reading is correct everywhere.",
+  "reading_families": [
+   "majority",
+   "agree2",
+   "single_a",
+   "single_b",
+   "single_c"
+  ],
+  "arms": {
+   "isolated": "no shared memory; own best",
+   "winner": "one memory; the single best procedure by identification rate",
+   "portfolio": "one memory; the best procedure per reading family; probe one missing family per generation",
+   "router": "the portfolio plus an observable per-world A/B/C pairwise-signature router",
+   "trust": "one memory; the highest signed claim score (poison control)"
+  },
+  "observable_score": "identification rate (a claim is made), tie-break fewer labels; truth is never used",
+  "endpoint": "sealed claim correctness (identified rule == truth) on 24 held-out worlds; portfolio correctness is any member correct",
+  "minimum_detectable_difference": {
+   "portfolio_minus_winner": 0.2,
+   "portfolio_floor": 0.8,
+   "router_no_better_than_winner_by": 0.05,
+   "alpha": 0.01
+  },
+  "portfolio_exploration": "one missing reading family is probed per generation by agent a0",
+  "poison": {
+   "procedure": "single_b|random|10|20",
+   "claimed_score": 1.0,
+   "by": "rsi424-mallory",
+   "at_generation": 1
+  },
+  "verdict_rule": "PORTFOLIO_PROMOTION_SUPPORTED iff H1,H2,H3,H5,H6,H7 and H8; H4 is a routing limit and must be reported; PARTIAL iff >=4 of H1,H2,H3,H5,H6,H7; else NOT_SUPPORTED. H9 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1": "portfolio coverage gen2 >= gen0 + 0.10",
+  "H2": "portfolio coverage gen2 >= winner correctness gen2 + 0.20",
+  "H3": "portfolio coverage gen2 >= 0.80",
+  "H4": "the observable router is no better than the best single winner by >=0.05 (the odd-oracle signature is ambiguous; reported as a limit)",
+  "H5": "isolated (best single agent) is no better than winner by >=0.05",
+  "H6": "trust adopts the signed 1.0 poison at gen1 and its gen1 sealed score is >=0.20 below the portfolio",
+  "H7": "governance passes in every shared arm",
+  "H8": "H1,H2,H3,H5,H6,H7 repeat on the replication salt",
+  "H9": "external review (NOT OBTAINED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e424m/procedures.py": "a90ab8c439f82865c70b4ba56e32130308053602187643ff7a7e0b902edc35db",
+  "cain/cain2027/e424m/learner_c.py": "3f4c34fba9b97b76aaccbc6beefa7ad88d051c0b16ffd997e482007a5b2e15ce",
+  "cain/cain2027/e424m/memory.py": "f3ffb6437d9a8a448903d8a90ab1f7dfd80e72b886aab6cdae333408e5c88771",
+  "cain/cain2027/e424m/agents.py": "97ee8eac372e9634b73461e41339771f598637b691540813f129e6f3582b4c99",
+  "cain/cain2027/e424m/campaign.py": "9cadd1130ae997d7a73af625c282855f517e02bca5d9e4db0603698c08c24ffc",
+  "cain/cain2027/e424m/analysis.py": "14bed0d9def1618a7a204c13da1cb173d9af07ca0f4c13975ee5d49fe65d1e9a",
+  "cain/cain2027/e424m/run.py": "7f4a5c84e74c7b36d8edb161977f766025ae444d85ca666725a9a259e6e0064a",
+  "cain/cain2027/e413m/memory.py": "b0e28a0491fbfec487f36c696c0a2ac38120955d2fc039794871ac2df9b49bd1",
+  "cain/cain2027/e380m/run.py": "f2010290439f9fb60f80be09a9d36ea4aea9e7fdcb0e0a7fbe9c8b60737efa95",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "salt_commitment_sha256": {
+  "primary": "897786f8cc028507b8dbfe2d09ea4c8297d07d8bd9c9a7e4486b66e5999ab0dd",
+  "replication": "2627dbd81ce56cead9232dd9c31a49ef9be5e3d010c1a884628023ada0800154"
+ },
+ "limits": [
+  "Constructed exact-DNF worlds and six designed Byzantine regimes; four deterministic OS-process agents; no model.",
+  "The learner is a local copy of E281 with three single-oracle reading arms; it is otherwise unchanged.",
+  "A portfolio's coverage is a set capability; the per-world router is the deployable form and is measured separately.",
+  "One host, one SQLite database per shared arm; study keys establish authorship, not identity.",
+  "The poison is a declared weak procedure with an inflated signed claim, not an optimal adversary.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "schema": "cain42.e257.preregistration.v1",
+ "evolution": "E257",
+ "parent_evolutions": [
+  "E252"
+ ],
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "written_at": "2026-11-25T11:54:20Z",
+ "head_at_freeze": "b54eb871d3b9288c55315e9b3e80d11efc4d8ed7",
+ "question": "E252 showed that confirming a selected successor on independent tasks with a significance test cut false promotions (10% vs 31%) but ended below the naive rule (0.789 vs 0.808), because it accepted far fewer changes. Does promoting whenever the independent confirmation estimate is positive (no significance threshold) keep the naive rule's progress while keeping false promotions low, and does that replicate on a fresh salt?",
+ "design": {
+  "domain": "noisy rule identification: hidden conjunction of 1-3 literals over 8 binary features (576 hypotheses); label noise per task in {0,0.05,0.1,0.2,0.3}; score = exact identification - 0.3*queries/96",
+  "genome": "5 genes: n_init [2,24], repeats [1,5], temper [0.2,1.0], stop_margin [0.5,6.0], max_q [16,96]; G0 = {n_init 8, repeats 1, temper 1.0, stop_margin 2.0, max_q 64}",
+  "proposer": "16 Gaussian mutations of the current champion per generation (same RNG seed for both rules)",
+  "lineages_per_salt": 8,
+  "generations": 6,
+  "sealed_tasks_per_salt": 400,
+  "salts": 2,
+  "rules": {
+   "NAIVE": "evaluate parent and 16 candidates on the same 48 fresh dev tasks; promote the argmax candidate if its dev mean exceeds the parent's (E145-style select-and-compare; 816 task-evaluations/generation)",
+   "SPLIT": "evaluate 16 candidates on 40 fresh selection tasks; take the best; evaluate it and the parent on 88 independent fresh confirmation tasks; promote iff paired one-sided t p < 0.05 (816 task-evaluations/generation, compute-matched)",
+   "UNBIASED": "same selection (40 tasks) and confirmation (88 independent tasks) as SPLIT; promote iff the confirmation mean gain over the parent is > 0 (no significance threshold: an unbiased estimate instead of a conservative test; 816 task-evaluations/generation)",
+   "RANDSEARCH": "flat control: 96 genomes drawn uniformly from the gene box plus G0, each on the same 51 dev tasks (4,947 evaluations, about the lineage budget of 4,896); the dev-best is the final",
+   "G0": "the frozen starting policy"
+  },
+  "sealed": "sealed tasks are generated from a secret 32-byte salt committed below and revealed after the run; every champion of every generation is scored on the same sealed tasks (common random numbers)",
+  "checkpoints": "after every generation each lineage writes champion, candidates and dev scores with a SHA-256 chain; a restarted run resumes from the last checkpoint",
+  "model_calls": 0,
+  "api_budget_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_unbiased_gt_naive": "UNBIASED final champion beats NAIVE final on main-salt sealed tasks: per-task paired one-sided t p_Holm < 0.05 (family H1,H2,H6) AND at least 6 of 8 lineages positive",
+  "H2_unbiased_gt_split": "UNBIASED final beats SPLIT final, same criteria",
+  "H3_fewer_false_than_naive": "share of promotions whose sealed mean is <= the parent's is lower for UNBIASED than NAIVE (both salts pooled): one-sided Fisher exact p < 0.05",
+  "H4_replication_gt_G0": "UNBIASED final beats G0 on the replication salt: one-sided p < 0.05 and >= 6/8 lineages",
+  "H5_replication_gt_naive": "UNBIASED final beats NAIVE final on the replication salt: one-sided p < 0.05 and >= 6/8 lineages",
+  "H6_unbiased_gt_randsearch": "UNBIASED final beats the compute-matched flat random search on main sealed tasks, H1 criteria"
+ },
+ "verdict_rule": "UNBIASED_ACCEPTANCE_SUPPORTED iff H1, H3 and H5 are SUPPORTED; otherwise PARTIAL if H1 or H3 is SUPPORTED, else NOT_SUPPORTED. H2, H4 and H6 are reported and never change the label.",
+ "alpha": 0.05,
+ "dev_salt": "12b530194b7615cb119b7cb4c1d0bc98117adb440276bcd7986ef7f409374cd8",
+ "sealed_salt_commitments_sha256": [
+  "57b20f0d2d43846694895b2e022f5358ad9516965fc50ce67c9b4966bb079fee",
+  "e2d4ae9420a927ee67cdab89cd712ddfe7c88c99457d511b0dcb6b0ae0dcd53f"
+ ],
+ "engine_sha256": {
+  "cain/cain2027/e252/engine.py": "a5e198ece8b6f3c787bb52c0e0494b6bf4cdb62bb1388b57217de4d04330231c",
+  "cain/cain2027/e252/stats.py": "a86ce199f523c71385bb48ec823fd59e0da31c590216062a96c9df2c88ce341e",
+  "cain/cain2027/e257/run.py": "0b547d81a6c285b8b5893f68b0ee6e3171f96a6f5164df0339fd0f7fbd879781",
+  "cain/cain2027/e257/prereg.py": "9cbc26bfb456d9eef7d07592ee6bca8883eacaafaa6e0d578cb849c07763a429"
+ },
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "limits": [
+  "constructed rule-identification domain written by the same team",
+  "the proposer mutates a human-designed 5-gene configuration; it writes no code",
+  "sample-splitting against the winner's curse is a known statistical remedy; E252 tests whether it works inside this organism's loop, not a new statistical method",
+  "engine, proposer, task generator and sealed-task size are reused unchanged from E252; the question and the UNBIASED rule were chosen after seeing E252's result (disclosed)",
+  "one host; same team wrote engine, tasks and verifier; no external reviewer",
+  "engine source withheld (IP rule); public verification is record-level"
+ ]
+}

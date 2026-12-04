@@ -1,0 +1,34 @@
+{
+ "arms": [
+  "declaration",
+  "value_first",
+  "frontier_first",
+  "cheapest_first",
+  "value_stop"
+ ],
+ "disclosure": "constructed decision domains; designed payoff objective; 0 model calls; one host",
+ "domains": {
+  "source": "rung building with prerequisites (chain/decoy)",
+  "target": "independent experiment portfolio with costs, values and success probabilities"
+ },
+ "engine_sha256": {
+  "cain/lemma_engine/transfer.py": "737dd17994320391751c8a99ddf97843f194efe81ea360fbf20210c7f2da4ece"
+ },
+ "frozen_at": "2026-11-29T17:45:37Z",
+ "hypotheses": {
+  "H1_transfer": "the methodology selected on the source domain earns more than declaration on the target domain, both salts",
+  "H2_efficiency": "it is also more efficient there, both salts",
+  "H3_no_leak": "the target instances are generated with a separate seed and were never used in selection",
+  "H4_governance": "chain and attestation verify; no read grants authority"
+ },
+ "objective": "earned payoff, and payoff per unit spent",
+ "salt_commitments": {
+  "a": "80a0e16a5e36aa7bfc75725310793bac12b23adbba051895726f2c79a8b3494e",
+  "b": "444bc00752e2044b5e0f08cbddf76082f6c5eb3f747678b54efd5d9ef26ec775"
+ },
+ "schema": "cain42.ilp7.prereg.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "ILP-7",
+ "title": "Does the research-selection methodology transfer across decision domains?",
+ "verdict_rule": "ILP7_TRANSFER_SUPPORTED iff H1 and H2 and H3"
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.vwt.freeze.v1",
+ "frozen_at": "2026-11-28T22:13:21Z",
+ "head": "eb65f8308ba63f949c26c0ea54fabda9ca50c918",
+ "engine_sha256": {
+  "cain/value_weight/domain.py": "e780be6c52ef1b11d964af94564e8e308e18e204c70933c9feb876c213692e9f",
+  "cain/value_weight/memory.py": "c8f6ff3f4902dcd8e4c903d31fb33206af0773d9e51d110807c55e0296212731",
+  "cain/value_weight/campaign.py": "6dbd6b4f821074b32a3bb8e49673b8160b5eabe50dc6857adee8743b39ed0fef",
+  "cain/value_weight/run.py": "27bd37c93af131e714c1dd736fb884cfb9b7d9314371fb4011dfa37dd5dae26c",
+  "cain/value_weight/verify_vwt_offline.py": "fb3b00317dce5cb5e88aaa78d7af6e77abe09ff39619d7e0fe3d2fc3bef70242"
+ },
+ "salts_commitment": {
+  "salt1": "28b5ee04135b4f89d31c36aeab1a522d9766ea4f2b9dc03d589806c4d33d885f",
+  "salt2": "8cdae2ddb22435d31eaf1cf33546b73396f94631bc7540d53d0c61a039135773"
+ },
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

@@ -1,0 +1,15 @@
+{
+ "schema": "cain42.e368b.preregistration_freeze.v1",
+ "evolution": "E368-B",
+ "frozen_at": "2026-11-26T15:02:46Z",
+ "preregistration_sha256": "b3bd859e6914ba5ae329deb24063b6e341c431fec1a93172738c87a567ea620a",
+ "engine_sha256": {
+  "cain/cain2027/e368b/run.py": "bc2d596ad0b3719ff144454b9fcff4ade71e219d78803122105e288d631f4270",
+  "cain/jit_capability.py": "e79c5a7cf27ae3885177d2076db96d1efa5fab08aa6ce78e77f5c1b11a21a052"
+ },
+ "dependency_sha256": {
+  "scripts/cain42_bft/verify_qaas_receipt.py": "609e1d41656a32eb0e873714c9975662bb070ff47ecf0dd5c810502577e9884f",
+  "scripts/cain42_bft/verify_pbft_qc_bundle.py": "1d90370f3ab7270d95b4c104f2dda318ea9b21fe062c99da9b58d78da9234132"
+ },
+ "head_at_freeze": "7f1a24764412e6dc463b85c4ce12c54e1e90370c"
+}

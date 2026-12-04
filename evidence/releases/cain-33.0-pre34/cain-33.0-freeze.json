@@ -1,0 +1,83 @@
+{
+  "release_freeze_id": "cain-33.0-pre34-freeze-20260917",
+  "timestamp_iso": "2026-09-17T17:26:30Z",
+  "source_commit": "1fbf7ba0ebeb4871c7a7055814cdb034d4362940",
+  "current_branch": "main",
+  "baseline_evaluations": {
+    "baseline_tests": "10/10 PASS",
+    "chaos_tests": "7/7 PASS",
+    "adversarial_tests": "5/17 PASS",
+    "adversarial_failures": 12,
+    "verdict": "NOT PRODUCTION GRADE",
+    "defects_identified": [
+      "NO_CRYPTOGRAPHIC_MESSAGE_AUTHENTICATION",
+      "NO_REPLAY_DEFENSE",
+      "NO_REQUEST_DEDUPLICATION",
+      "PBFT_VIEW_CHANGE_SAFETY_VIOLATION",
+      "STATE_DIVERGENCE_BETWEEN_REPLICAS",
+      "WAL_CRASH_RECOVERY_INCOMPLETE",
+      "PRIMARY_FAILOVER_UNSAFE",
+      "VIEW_CHANGE_STORM_CORRUPTION",
+      "NETWORK_PARTITION_QUORUM_UNENFORCED",
+      "NO_RATE_LIMITING",
+      "CONCURRENCY_LOCK_BUGS",
+      "MCPGATE_CONSTITUTIONAL_DISCONNECT"
+    ]
+  },
+  "cluster_infrastructure": {
+    "cluster_size": 4,
+    "quorum_required": 3,
+    "byzantine_tolerance_f": 1,
+    "nodes": [
+      {
+        "node_id": "cain-cluster-node-1",
+        "container_name": "cain-cluster-node-1",
+        "host_port": 18421,
+        "container_port": 8420,
+        "image": "cain-cluster-node:cain31-witness-20260917",
+        "image_digest": "sha256:7c015c26a000f24eef0b1f0de1aa8ccc0de4f2460553debda031414fb008b22b",
+        "software_version": "2.0.0-distributed"
+      },
+      {
+        "node_id": "cain-cluster-node-2",
+        "container_name": "cain-cluster-node-2",
+        "host_port": 18422,
+        "container_port": 8420,
+        "image": "cain-cluster-node:cain31-witness-20260917",
+        "image_digest": "sha256:7c015c26a000f24eef0b1f0de1aa8ccc0de4f2460553debda031414fb008b22b",
+        "software_version": "2.0.0-distributed"
+      },
+      {
+        "node_id": "cain-cluster-node-3",
+        "container_name": "cain-cluster-node-3",
+        "host_port": 18423,
+        "container_port": 8420,
+        "image": "cain-cluster-node:cain31-witness-20260917",
+        "image_digest": "sha256:7c015c26a000f24eef0b1f0de1aa8ccc0de4f2460553debda031414fb008b22b",
+        "software_version": "2.0.0-distributed"
+      },
+      {
+        "node_id": "cain-cluster-node-4",
+        "container_name": "cain-cluster-node-4",
+        "host_port": 18424,
+        "container_port": 8420,
+        "image": "cain-cluster-node:cain31-witness-20260917",
+        "image_digest": "sha256:7c015c26a000f24eef0b1f0de1aa8ccc0de4f2460553debda031414fb008b22b",
+        "software_version": "2.0.0-distributed"
+      }
+    ],
+    "standalone_production_node": {
+      "node_id": "node2",
+      "container_name": "cain-node",
+      "host_ports": [8420, 7946],
+      "image": "cain-node:agi-fixed-20260915",
+      "image_digest": "sha256:416e950b9d0935dc80a56191c0f6ac21dd7372d94bd0ff63a26f19c605c376c1"
+    }
+  },
+  "execution_path_analysis": {
+    "cain_pbft_engine_33_status": "NOT_INTEGRATED_INTO_LIVE_RUNTIME",
+    "live_consensus_path": "cain_cluster._collect_votes (pairwise HTTP HMAC requests, no multi-phase PBFT, no view change, no WAL)",
+    "execution_gateway": "platform-gateway/main.py mounting cluster_api.router",
+    "evidence_root": "evidence/manifests/manifest-c77eb534b27f.json"
+  }
+}

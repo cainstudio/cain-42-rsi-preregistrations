@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.reg.freeze.v1",
+ "frozen_at": "2026-11-28T20:48:53Z",
+ "head": "d4bb8d1edba0ff83c7ef7812e104536f8ecc4ab1",
+ "engine_sha256": {
+  "cain/denominator_registry/domain.py": "e1bc7b81a46ce39944c19a086d728db789d4f4fda7bec6c04460d651e3b618dd",
+  "cain/denominator_registry/memory.py": "6033d539b6a35efc44455361207b6b1033a66bd5f38fb32667f1eb6e678c9001",
+  "cain/denominator_registry/campaign.py": "2942fc33597a4eb9433fca006e24194371469405e7c810404ddf9f970a58dc5b",
+  "cain/denominator_registry/run.py": "76eccd6317e84a8cb6fe7d08ae3d51869c679bf72b0047dbe87f0149250986bb",
+  "cain/denominator_registry/verify_reg_offline.py": "7a10c5e65cb091ba79b51610b34ce755388d228f7f18c3238ffcb693b565ea21"
+ },
+ "salts_commitment": {
+  "salt1": "e64254e1c9a2b6fa21acd92b9c2cefd54d07982ab705713a7dc356a27c13acbb",
+  "salt2": "e13c5292528250dd61e6c466bdce599463440ca5c7d7d16762190338d66a120a"
+ },
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

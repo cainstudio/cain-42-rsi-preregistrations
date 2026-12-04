@@ -1,0 +1,20 @@
+{
+ "arms": [
+  "A_single_local (existing E86 rows)",
+  "B_frontier_single"
+ ],
+ "exclusions": "no task excluded; failed calls reported; no retry beyond one",
+ "experiment": "E86-FRONTIER-2026-11-17",
+ "max_calls": 100,
+ "max_usd": 0.25,
+ "model": "claude-sonnet-4-5",
+ "model_family": "anthropic",
+ "primary_metric": "exact match after the fixed answer parser",
+ "remote_status": "BLOCKED unless a valid credential is injected",
+ "schema": "cain2027.e86.frontier_preregistration.v1",
+ "statistics": "paired exact McNemar on the same task IDs",
+ "suite": "e85-xdomain-v1",
+ "task_set_sha256": "9dde6f90d6bb047dafe961a4d17e828c9ebffdab6bdf638b8deb1be8a133478c",
+ "tasks": 20,
+ "utc": 1794899611.184283
+}

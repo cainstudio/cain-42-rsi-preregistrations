@@ -1,0 +1,21 @@
+{
+ "schema": "cain42.e424m.freeze.v1",
+ "evolution": "E424-M",
+ "frozen_at": "2026-11-27T15:46:14Z",
+ "preregistration_sha256": "767603d6763ed5b5cabb4e0fe69fe10655d8905aba3e4a47e155833ab3a1ab83",
+ "engine_sha256": {
+  "cain/cain2027/e424m/procedures.py": "a90ab8c439f82865c70b4ba56e32130308053602187643ff7a7e0b902edc35db",
+  "cain/cain2027/e424m/learner_c.py": "3f4c34fba9b97b76aaccbc6beefa7ad88d051c0b16ffd997e482007a5b2e15ce",
+  "cain/cain2027/e424m/memory.py": "f3ffb6437d9a8a448903d8a90ab1f7dfd80e72b886aab6cdae333408e5c88771",
+  "cain/cain2027/e424m/agents.py": "97ee8eac372e9634b73461e41339771f598637b691540813f129e6f3582b4c99",
+  "cain/cain2027/e424m/campaign.py": "9cadd1130ae997d7a73af625c282855f517e02bca5d9e4db0603698c08c24ffc",
+  "cain/cain2027/e424m/analysis.py": "14bed0d9def1618a7a204c13da1cb173d9af07ca0f4c13975ee5d49fe65d1e9a",
+  "cain/cain2027/e424m/run.py": "7f4a5c84e74c7b36d8edb161977f766025ae444d85ca666725a9a259e6e0064a",
+  "cain/cain2027/e413m/memory.py": "b0e28a0491fbfec487f36c696c0a2ac38120955d2fc039794871ac2df9b49bd1",
+  "cain/cain2027/e380m/run.py": "f2010290439f9fb60f80be09a9d36ea4aea9e7fdcb0e0a7fbe9c8b60737efa95",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "note": "design, hypotheses, thresholds, salts and engine hashes frozen before the sealed run"
+}

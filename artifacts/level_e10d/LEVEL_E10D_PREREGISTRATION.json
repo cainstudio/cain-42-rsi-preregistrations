@@ -1,0 +1,42 @@
+{
+ "schema": "cain42.level_e10d.preregistration.v1",
+ "study": "LEVEL-E-10D",
+ "codename": "ROR-4",
+ "title": "The ranking-error study: how many development families does the selector need?",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-12-01T16:09:24Z",
+ "question": "For four declared research procedures evaluated on the same development rows, how many development families are needed before the development ranking agrees with the sealed ranking?",
+ "design": {
+  "generations": 6,
+  "regimes": [
+   "A",
+   "B",
+   "C",
+   "A",
+   "B",
+   "C"
+  ],
+  "procedures": 4,
+  "dev_rows": 12,
+  "sealed_families": 64,
+  "salts": 6,
+  "cells": 36,
+  "nested_design": "the 3 and 6 family means are the first 3 and 6 of the same 12 shared development families; no extra campaigns",
+  "no_promotion": "no procedure is selected or promoted; this is a measurement of ranking quality",
+  "uniform_prior": "every procedure is evaluated with a uniform prior, isolating the ranking question"
+ },
+ "hypotheses": {
+  "H1_accuracy_3_le_0.5": "3-family selection accuracy <= 0.5",
+  "H2_accuracy_12_ge_0.75": "12-family selection accuracy >= 0.75",
+  "H3_accuracy_12_gt_3": "12-family accuracy > 3-family accuracy (McNemar)",
+  "H4_regret_gain": "regret(3)-regret(12) > SESOI (reported, not gated)",
+  "H5_spearman_12_gt_3": "mean rank correlation 12 > 3"
+ },
+ "sesoi": 0.05,
+ "verdict_rule": {
+  "RANKING_NEEDS_LARGE_DEV": "H3 and H5 supported",
+  "NOT_SUPPORTED": "otherwise"
+ },
+ "model_calls": 0,
+ "api_usd": 0.0
+}

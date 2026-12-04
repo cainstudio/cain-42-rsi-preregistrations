@@ -1,0 +1,8 @@
+{
+ "schema": "cain42.e384f.freeze.v1",
+ "evolution": "E384-F",
+ "frozen_at": "2026-11-26T18:42:02Z",
+ "preregistration_sha256": "e91432288d662a038193f70d1fbf36eac7be5e2b61c27042a447cec5ff2317af",
+ "head_at_freeze": "0c7a7a227738b7dfc2af05396480307d44dc97f8",
+ "note": "design and hypotheses frozen before the run"
+}

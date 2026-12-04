@@ -1,0 +1,8 @@
+{
+ "created_at": "2026-12-01T02:55:00Z",
+ "files": {
+  "cain/level_e5/run.py": "ce986fdd6301a8cd7a794dcf07ad148c68f850212901e3bb40c6b4e071f7ef64"
+ },
+ "prereg_sha256": "b688ae07f1a360dcbd9352bb57038b7549498c70db683757fcbdda3911a8e1a5",
+ "schema": "cain42.level_e5.freeze.v1"
+}

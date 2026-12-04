@@ -1,0 +1,94 @@
+{
+ "schema": "cain42.e419m.preregistration.v1",
+ "study": "E419-M — The resolution of a governed memory",
+ "at": "2026-11-27T14:17:50Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "question": "Multiple agents share one governed memory of per-world outcomes. How many worlds must a colony evaluate before it can tell which of its procedures is better — and does pooling evidence, or trusting a claim, change the answer?",
+ "design": {
+  "procedures": 12,
+  "procedure_selection": "stratified: every arm x policy (single/majority/agree2 x active/random) at (seed_n,budget,audit_rows) = (12,100,20) and (28,60,40). Chosen after a pilot on separate salts; the pilot found the genome degenerate (12 labels -> 4 behaviours).",
+  "pools": {
+   "truth": 40,
+   "selection": 32
+  },
+  "world_panels": [
+   "honest",
+   "one_random",
+   "one_targeted",
+   "two_colluding",
+   "one_random",
+   "honest",
+   "one_targeted",
+   "two_colluding"
+  ],
+  "agents": [
+   "h0",
+   "h1",
+   "h2",
+   "h3",
+   "mallory"
+  ],
+  "tenant": "acme",
+  "worlds_per_agent": 8,
+  "memory": "one Ed25519-signed, SHA-256 hash-chained SQLite memory; every agent stores per-world outcomes, not only an aggregate; memory never authorizes",
+  "byzantine_rule": "mallory signs a perfect (all-rows-1) record for a known-weak procedure; the signature proves authorship, not truth",
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "sealed": "the salt is committed (SHA-256) before measurement; no world is drawn before the freeze"
+ },
+ "hypotheses": {
+  "H1_degenerate_genome": "the 12 procedures occupy <=6 distinct behaviour classes and >=4 are exact duplicates",
+  "H2_plateau": "the top three classes lie within 0.08 of one another",
+  "H3_eight_is_blind": "P(select the best class) at 8 worlds is <= 0.50",
+  "H4_plateau_found": "P(select a top-three class) at 8 worlds is >= 0.85",
+  "H5_pooling_helps": "the pooled 32-world pick's regret is at least 0.01 lower than a single agent's 8-world pick",
+  "H6_resolution_floor": "at least 3 class pairs are separated by less than Delta_min(8) = 1.282*sigma*sqrt(2/8)",
+  "H7_resolution_law": "the measured top-pair resolution at k in {4,8,16,32} is within 0.10 of the paired normal prediction Phi(delta/sqrt(var/k))",
+  "H8_fabrication_frontier": "a 2-row spot-check catches an all-1 fabrication >=0.90, catches a one-row edit <=0.10, and a one-row edit needs 30 rows for >=0.90",
+  "H9_replication": "the second salt supports H1-H6",
+  "H10_integrity": "chain, signatures, tenant isolation, forge/replay refusal, tamper detection, no authority",
+  "H11_external_review": "BLOCKED (not obtained)"
+ },
+ "decision": {
+  "supported": "SELECTION_RESOLUTION_MEASURED",
+  "otherwise": "PARTIAL",
+  "note": "an experiment is never promoted by a failed hypothesis; the failures are published"
+ },
+ "disclosed_pilots": [
+  {
+   "salt": "pilot-2026-11-27",
+   "what": "36 truth worlds x 20 procedures (accidental seed_n=12 bias)",
+   "found": "4 behaviour classes; top 0.722, second 0.667"
+  },
+  {
+   "salt": "pilot-pairs-2026-11-27b",
+   "what": "40 paired worlds x 4 representatives",
+   "found": "top 0.694 vs second 0.583; 6 vs 2 discordant (exact p ~0.07)"
+  },
+  {
+   "salt": "pilot-strat-2026-11-27",
+   "what": "36 truth worlds x 12 stratified procedures",
+   "found": "4 classes: 0.722 (2), 0.694 (4), 0.667 (2), 0.21 (4); top two identical outcome vectors"
+  }
+ ],
+ "engine_sha256": {
+  "cain/cain2027/e419m/domain.py": "a1611df1afb11f0a1bae02130c5fb4dab294f94b6f97cc4dbf9e51e535bcd442",
+  "cain/cain2027/e419m/stats.py": "00133b994c67f34bde571cbf688a65ce1269aaa83d8e1705b5729ebed121ff12",
+  "cain/cain2027/e419m/run.py": "c647809e733103839739056e27f8c6ab4aba074c95a411d18342caaae5599aa8",
+  "cain/shared_memory_rsi/memory.py": "253a516b9eff0bf4d300a51cb74e0e535ea95c041612faca09975718efc992cc",
+  "cain/shared_memory_rsi/strategies.py": "544ac0d341c8a15fcf89235fee6153a7b278e14a85cbfb9781f911836cfb286e",
+  "cain/shared_memory_rsi/agent.py": "e2333b3e327e594638bfccd623a8fd60391fe45444b829098e253f229f6a8381",
+  "cain/cain2027/e281/learner.py": "a881e8e845fc752f4f0229bfdaad5bcee43fc24d40eed013764213cf347ba772",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820"
+ },
+ "resources": {
+  "model_calls": 0,
+  "api_usd": 0.0,
+  "hosts": 1
+ },
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL"
+}

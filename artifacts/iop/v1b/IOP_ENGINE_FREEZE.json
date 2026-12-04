@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.iop.freeze.v1",
+ "frozen_at": "2026-11-29T13:35:22Z",
+ "engine_sha256": {
+  "cain/organism_iop/domain.py": "4897d2d1496fd724ef636cadbb2181d7e6bb80ce6731ce4f5c22ac891f87c5f1",
+  "cain/organism_iop/learners.py": "7679717db3245a786c071d683dd24944f557128238a52d753ec0237dcba61f48",
+  "cain/organism_iop/registry.py": "5ceb1d875a45411b2861394901d737c2c60465c53f6f5a1609bd8ac7ae01d14d",
+  "cain/organism_iop/worker.py": "de38dafda49b3d63295792537e20ae00176e90df37ebaa2a8b0f377a30e57ac1",
+  "cain/organism_iop/run.py": "6b2128d44300d38bc9ea9862e976ca7ec1784acd55a305427b2bd76ce31cafe6"
+ },
+ "preregistration_sha256": "959d3856a489eca468c9bf20cf69a5f8b0ed12b8f6189200f8193a57c05c38aa",
+ "salt_commitments": {
+  "salt1": "383a24447a6308bdb208713b7687d79c3ec495f48356a99715914ec383628580",
+  "salt2": "eec43dc5dcd829cef8485791bd24ab4ea6e4356d54ef69e97375218b3c0d8a91"
+ },
+ "note": "Salts committed before any world existed; revealed in the bundle after the run."
+}

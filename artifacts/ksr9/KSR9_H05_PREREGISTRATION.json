@@ -1,0 +1,34 @@
+{
+ "schema": "cain42.ksr9.h05.preregistration.v1",
+ "study": "KSR-9-H05",
+ "title": "Held-out mechanism-family gate on the KSR-9 admitted-but-flat arms",
+ "status": "FROZEN_BEFORE_RUN",
+ "frozen_at": "2026-12-01T21:10:00Z",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+ "motivation": "KSR-9 failed its instrumentation gate (Q changed selection in 10% INT / 30% BOOL, below 50%) and every arm admitted once then flattened. Before any acquisition, memory, collective or transfer phase, test whether the admitted priority program can be separated from a null control on a held-out task family at MDE <= 0.05.",
+ "base_arm": "KSR-9 WQ_BEST (best committed proposal), the admitted-but-flat arm; KSR-9 result is INSTRUMENT_INVALID",
+ "design": {
+  "families": {
+   "DEPTH4": "INT: chain tasks of 3-4 steps requiring max/min/mod, fresh salts",
+   "DEPTH4B": "BOOL: chain tasks of 3-4 steps requiring nand, fresh salts"
+  },
+  "salts": 3,
+  "arms": ["Q_ADMITTED", "Q_P0", "Q_RANDOM"],
+  "pilot_n": 16, "meta_evaluations": 150, "dev_n": 60, "heldout_n": 120,
+  "unit": "one held-out task, paired across the three Q arms (identical tasks)",
+  "n_per_family": 360,
+  "sesoi": 0.05
+ },
+ "hypotheses": [
+  {"id": "H05a", "null": "sealed(Q_ADMITTED) - sealed(Q_P0) <= 0",
+   "alternative": ">= 0.05 on the held-out family, paired, both families",
+   "promotion": "CONFIRMED with MDE80 <= 0.05 in both families"},
+  {"id": "H05b", "null": "sealed(Q_ADMITTED) - sealed(Q_RANDOM) <= 0",
+   "alternative": ">= 0.05 on the held-out family, paired, both families",
+   "promotion": "CONFIRMED with MDE80 <= 0.05 in both families"}
+ ],
+ "failure_condition": "If MDE80 > 0.05 at the planned n, the gate is UNDERPOWERED and the study stops. If the paired CI includes 0 or the mean difference is < 0.05 in either family, the gate cannot separate real from null: publish NO_SEPARATION and STOP the acquisition, memory, collective and transfer phases.",
+ "statistical_plan": "Two-sided paired t on identical held-out tasks; SESOI 0.05; MDE80 reported; no threshold change after seeing data.",
+ "compute": {"model_calls": 0, "api_usd": 0.0},
+ "limits": ["constructed DSL, fresh salts and deeper tasks but the same generator family", "one admitted mechanism per domain", "no external reviewer"]
+}

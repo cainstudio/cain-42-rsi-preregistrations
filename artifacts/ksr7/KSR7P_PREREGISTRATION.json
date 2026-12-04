@@ -1,0 +1,30 @@
+{
+ "schema": "cain42.ksr7p.preregistration.v1",
+ "class": "EXPLORATORY_PILOT_UNDERPOWERED_NOT_EVIDENCE",
+ "study": "KSR-7P",
+ "frozen_at": "2026-12-01T20:14:28Z",
+ "salt_commitment": "845ca4f82074887aa09c57f7e8f65eac08278e7e9a38381a368d4b13d1be8269",
+ "salt_revealed_after_run": true,
+ "question": "Given the KSR-7 plateau, can a live frontier model propose priority programs that change the selected candidate and beat the generation-1 incumbent on 200 sealed INT tasks?",
+ "design": {
+  "domain": "INT",
+  "proposals": 16,
+  "control_random": 16,
+  "M": 150,
+  "dev": 24,
+  "verify": 24,
+  "sealed": 200,
+  "acceptance": "same as KSR-7: dev +0.05 and verify higher; one JIT permit",
+  "model": "claude-haiku-4-5-20251001",
+  "max_tokens": 1200
+ },
+ "hypotheses": {
+  "H1_any_proposal_admitted": "at least one of 16 is admitted",
+  "H2_admitted_beats_incumbent": "an admitted proposal's sealed mean exceeds the incumbent by >= 0.05",
+  "H3_changes_argmax": "at least one proposal changes the selected candidate",
+  "H4_beats_random_proposals": "best proposal sealed mean > best of 16 random programs"
+ },
+ "sesoi": 0.05,
+ "power": "UNDERPOWERED: one salt, descriptive; no confirmatory claim",
+ "cap_usd": 0.05
+}

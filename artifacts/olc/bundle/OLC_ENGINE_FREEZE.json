@@ -1,0 +1,15 @@
+{
+ "schema": "cain42.olc.freeze.v1",
+ "frozen_at": "2026-11-29T10:57:16Z",
+ "prereg_sha256": "3e55dfb3274b6f1ff09bdfe22be47f88783f0793f42cb6aea21a80bc3f3b8d5b",
+ "engine": {
+  "cain/organism_loop/__init__.py": "65a51e6961f512be11e02af563703e34cc35b09c1d726c0707459cb3a66c5e6f",
+  "cain/organism_loop/domain.py": "38ed3f20d20670b7095c61fc101c6561a1ceb99cd057d9c969644a922aa5f003",
+  "cain/organism_loop/store.py": "fb81f9f2beb5896fdcca042ea6b6a447d2f7158c7b7ef80f1f5c0a8e632244a1",
+  "cain/organism_loop/capability.py": "b833c02e622d34324b3c9ced2879d7dc72b9104434ef74b37f49ce1530432df8",
+  "cain/organism_loop/policy.py": "e0afc9788eb2beb2906e9a676def03fdefd6747f954489944d34eee47c2c630e",
+  "cain/organism_loop/auditor.py": "cd626511c2529338ba9cf5f41c8e708f9710dac9bacf0b064da37d719ede622d",
+  "cain/organism_loop/run.py": "17aeaa6a30ecedf3ff6a5abbc85f0a2159acef18d8f006a1ac188a98edbe6afc"
+ },
+ "python": "3.14.4"
+}

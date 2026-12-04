@@ -1,0 +1,10 @@
+{
+ "file": "preregistration.json",
+ "key_class": "SELF_GENERATED_OPERATOR_KEY",
+ "note": "Ed25519 signature over the exact bytes of preregistration.json. The key is self-generated and not published out of band; this is an integrity anchor, not a third-party timestamp.",
+ "public_key_b64": "11Rdogd3q/uwkrCwHVRqodV5S6/VnLvhlopoS+1vaMo=",
+ "schema": "cain42.preregistration.signature.v1",
+ "sha256": "95ee5043c007209bc2dbdc80161d9ba7c3b2f7601054fcee082425332b4b8da2",
+ "signature_b64": "pu5kypf7kUFB6vYARTQ4fUoK2VQRtNjvdlTndVAHAz1/BeSovIBAs2oNWDzcXaKTjM4RJ2ySZuYsMS08SsXcCQ==",
+ "signed_utc": "2026-11-17"
+}

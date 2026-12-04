@@ -1,0 +1,9 @@
+{
+ "files": {
+  "cain/grow/domain.py": "1a1e672be0b9672bed37a93f9aaebb15fe7ebd1d19d567487da707a1fc6e9003",
+  "cain/grow/engine.py": "c505703c144d8c47670d12bec96bd3f35e5f224c6e3e4647a72d5115095f47cf",
+  "cain/grow/policies.py": "b06667301004f8d5875f5f9f6bd852e87ae754d2b730fa379ddc02eea779546c",
+  "cain/grow/run.py": "737d3f55f5cc3efe2c871a5717585b1539ce18d3f08c5de7957a51df70a45958"
+ },
+ "prereg_sha256": "fbe3e76b4a6cb33bbdc469c6fa5f1c411bb0b20dc42b998626fde4e9e366bdbf"
+}

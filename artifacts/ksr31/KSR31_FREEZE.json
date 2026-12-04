@@ -1,0 +1,33 @@
+{
+  "schema": "cain42.ksr31.freeze.v1",
+  "study": "KSR-31-SUPREME-RSI-LOOP-EVOLUTION",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at": "2026-12-03T13:04:58Z",
+  "prereg_sha256": "124aaf98cb914f1477c53aec81a9265da0a93e12e44b10d8eb2e7eaea8784089",
+  "salt_commitment": "40ec2e6a1a9efb8c066497daa51521b0ddb8d004ec035951cb10cd25362d6f11",
+  "salts": [
+    "ksr31-confirmatory-salt-epsilon-2026-12-03",
+    "ksr31-confirmatory-salt-zeta-2026-12-03"
+  ],
+  "worlds_per_salt": 24,
+  "planned_n": 48,
+  "engine_sha256": {
+    "cain/ksr31/sim.py": "6e0a1498b44b01b0a4703d51e05b40b3cf7605868eb542218e7cab7e0647d31c",
+    "cain/ksr31/meta.py": "205a5e8b2879e8b054765159bca03de65a504a61896095d1f7a16a5f098f2fa4",
+    "cain/ksr31/architectures.py": "1315feb5e9e2ba1b89beec9466206a25c1c8ccdaf52e54a025c65be9a4d7a783",
+    "cain/ksr31/campaign.py": "88d1a2cb9c9559c525ac4c646a6802b8d9aa20f48044117a8a67c522d071505a",
+    "cain/ksr31/stats.py": "2aa8b6c1887193bfda6f98ab2d336d9e16e333ec34fc0ce32f2544320fadae5f",
+    "cain/ksr31/run.py": "c1c09bb2a7a91959dbd517f1bc60a93ffa855024f07fe32f1857784e9d1092d6"
+  },
+  "model_calls": {
+    "confirmatory": 0,
+    "exploratory_live_claude": {
+      "planned": true,
+      "hard_cap_usd": 1.5,
+      "model": "claude-sonnet-5-5"
+    }
+  },
+  "freeze_rule": "No arm, threshold, hypothesis, salt or world count may change after this file.",
+  "protected_baseline": "BASELINE_OBJ / BASELINE_META in cain/ksr31/sim.py"
+}

@@ -1,0 +1,13 @@
+{
+ "engine_sha256": {
+  "cain/lemma_engine/core.py": "7dcdfe93b7d761a39b3c8ec1814f558ea9bb7aebc13124f72d21eb16bdcc1390",
+  "cain/lemma_engine/policies.py": "a0ce1d8c3cd3ae66c533c200f1ca0b9ab1023afdf074c8470c6f8aa6836184b2",
+  "cain/lemma_engine/run.py": "344e162a0856e71de96d1ed5cb1092bfc43b70ce2d9efa7ad14c504c22984473"
+ },
+ "frozen_at": "2026-11-29T16:05:16Z",
+ "salts_committed": {
+  "a": "e671bc9866a2b478592c88e5833be20c028b37ac8ea8e79dc1e29c3108c5f548",
+  "b": "4c33f50a1275c29ff42fe4ee9fc6cdbab41b9023cb85d4416299f7436e2710ab"
+ },
+ "schema": "cain42.ilp.freeze.v1"
+}

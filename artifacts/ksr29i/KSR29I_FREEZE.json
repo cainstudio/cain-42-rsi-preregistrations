@@ -1,0 +1,18 @@
+{
+  "schema": "cain42.ksr29i.freeze.v1",
+  "frozen_at": "2026-12-03T12:24:20Z",
+  "prereg_sha256": "b98626a6905034e77182d03952373f2e80a15b0fea74a22585c468371d27bbd8",
+  "salt_commitment": "abdeee13e9f37fdcd005edbf6d2c818efd03ec4a66c9f13745dbfda05c929538",
+  "engine_sha256": {
+    "cain/ksr29i/__init__.py": "bc52b04654f79787e972357454e90c4daa31a8f68b0721b08935a52c1fc8911d",
+    "cain/ksr29i/campaign.py": "bf26626d94b856187755a26af801c3d8a326bcdcd91585e7a89cf82b9360072c",
+    "cain/ksr29i/memory.py": "152ebdbd8f510c78b8d846859c831b707c36e8e7a60993b465440cebb11574ca",
+    "cain/ksr29i/mission.py": "d04925f9a3d2f756b2cf75fef47ae97c6fa30a57f5921e730d923adc09854027",
+    "cain/ksr29i/prereg.py": "73b89b883f046448b11f14bbb241c1c590b0b2986ebc2f5d065b73669c459c57",
+    "cain/ksr29i/run.py": "d4092c23e56eda2ef0eb225624f88ba40467739fc8bdfd52ffb44da2c7eca83c",
+    "cain/ksr29i/verify_ksr29i_offline.py": "927db643ccd5236e800ac86b96f5f7ebcfb7da92fb861495a470fdf111535417",
+    "cain/ksr29i/world.py": "c21c698a21b608aaaa7170d7b4a0e3f643350a416b8bafedcabd440c8add0757"
+  },
+  "pilot_sha256": "209c016a67f9e0d75f9fadcd7fcef5fd2407e961e74cae01e90ae18635481971",
+  "note": "Frozen after the pilot and before any confirmatory world; no threshold, arm or hypothesis changes after this point."
+}

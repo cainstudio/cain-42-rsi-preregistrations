@@ -1,0 +1,11 @@
+{
+ "prereg_sha256": "4d72f869c4c4d79a99e2e819cf2f72535c05abf1017830de8f23b7596b2e2a19",
+ "engine": {
+  "cain/gap_compiler/domain.py": "b710915af96b293c55cef12ba6e643d4a707d221d414febc8fb6c6d8b3d3b47b",
+  "cain/gap_compiler/organism.py": "ad58571c1c18ef34478ae5e237f1449e812538e3a28ae1d04bdced9d83ac1a9c",
+  "cain/gap_compiler/auditor.py": "bd7fc06583874ffe761ce39aaa033360e81597ec4b300cc0ada4abf4c825f1dc",
+  "cain/gap_compiler/store.py": "e250a50fa24a3129097fbbf988be4693c387641bc839e2f12122062d339d3ca2",
+  "cain/gap_compiler/run.py": "d12b1b35c85bf38ead31bdb859bdefecdb8c966ebee584cb8c55d2a5ea90eb8b"
+ },
+ "frozen_at": "2026-11-29T10:14:37Z"
+}
